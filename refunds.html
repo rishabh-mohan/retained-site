@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ece7e1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#23201d" media="(prefers-color-scheme: dark)">
+<title>Refund and Cancellation Policy | Retained</title>
+<meta name="description" content="How to cancel a Retained subscription, what happens after, Semester Pass refunds, the Founding rate lock and chargebacks.">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preload" href="fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Tokens and font copied from index.html (the app's Warm Tactile Stone and Espresso themes). */
+  @font-face {
+    font-family: "Allo";
+    src: url("fonts/AlloVariable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+  :root {
+    color-scheme: light;
+    --bg: #ece7e1;
+    --bg-2: #e4ded6;
+    --line: rgba(122, 109, 97, 0.22);
+    --line-soft: rgba(122, 109, 97, 0.14);
+    --text: #4a4039;
+    --text-2: #564c44;
+    --text-3: #63584f;
+    --accent: #9c560d;
+    --accent-text: #874a08;
+    --accent-soft: rgba(232, 165, 82, 0.18);
+    --accent-line: rgba(214, 138, 50, 0.44);
+    --btn-primary-bg: linear-gradient(145deg, #9c560d, #824508);
+    --btn-primary-bg-hover: linear-gradient(145deg, #884909, #6e3905);
+    --btn-primary-fg: #fffdf9;
+    --ok: #3a6929;
+    --bad: #a83c2a;
+    --info: #2c5e8a;
+    --info-soft: rgba(44, 94, 138, 0.13);
+    --sage: #5e8f4b;
+    --sage-step: #4f7d3e;
+    --on-sage: #ffffff;
+    --banner: linear-gradient(135deg, #3f7f86, #2e5f66);
+    --neu-dark-strong: rgba(154, 141, 126, 0.42);
+    --neu-dark-mid: rgba(154, 141, 126, 0.27);
+    --neu-light-strong: rgba(255, 253, 249, 0.86);
+    --neu-light-mid: rgba(255, 252, 248, 0.62);
+    --neu-rim-top: rgba(255, 254, 252, 0.85);
+    --neu-light-slope: rgba(255, 254, 251, 0.94);
+    --neu-light-tail: rgba(255, 253, 249, 0.60);
+    --neu-dark-slope: rgba(132, 118, 104, 0.34);
+    --neu-dark-tail: rgba(138, 124, 110, 0.20);
+    --neu-glow-amber: inset 2px 2px 5px rgba(255, 224, 178, 0.22), inset -2px -2px 5px rgba(74, 34, 2, 0.36);
+    --neu-glow-sage: inset 3px 3px 7px #567d45, inset -3px -3px 7px #9fd187;
+    --font: "Allo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --r: 20px;
+    --r-sm: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #23201d;
+      --bg-2: #1c1917;
+      --line: rgba(240, 232, 222, 0.10);
+      --line-soft: rgba(240, 232, 222, 0.07);
+      --text: #efe9e1;
+      --text-2: #c4b9ae;
+      --text-3: #a1968b;
+      --accent: #e8a552;
+      --accent-text: #f3bc72;
+      --accent-soft: rgba(232, 165, 82, 0.13);
+      --accent-line: rgba(232, 165, 82, 0.30);
+      --btn-primary-bg: linear-gradient(145deg, #e8a552, #d9913b);
+      --btn-primary-bg-hover: linear-gradient(145deg, #f0b366, #e09c48);
+      --btn-primary-fg: #241911;
+      --ok: #80b86b;
+      --bad: #e0806c;
+      --info: #8bb8de;
+      --info-soft: rgba(139, 184, 222, 0.12);
+      --sage: #6f9e5b;
+      --sage-step: #6f9e5b;
+      --on-sage: #10170c;
+      --neu-dark-strong: rgba(9, 7, 5, 0.62);
+      --neu-dark-mid: rgba(9, 7, 5, 0.38);
+      --neu-light-strong: rgba(68, 61, 54, 0.20);
+      --neu-light-mid: rgba(58, 52, 46, 0.11);
+      --neu-rim-top: rgba(255, 248, 238, 0.07);
+      --neu-light-slope: rgba(68, 61, 54, 0.17);
+      --neu-light-tail: transparent;
+      --neu-dark-slope: rgba(8, 6, 4, 0.62);
+      --neu-dark-tail: rgba(8, 6, 4, 0.34);
+      --neu-glow-amber: inset 2px 2px 5px rgba(255, 236, 205, 0.30), inset -2px -2px 5px rgba(120, 66, 14, 0.40);
+      --neu-glow-sage: inset 3px 3px 7px #5d8a4b, inset -3px -3px 7px #8fbf79;
+    }
+  }
+  :root {
+    --neu-raised-sm:
+      inset 1px 1px 0 var(--neu-rim-top),
+      -5px -5px 11px var(--neu-light-slope), -12px -12px 22px var(--neu-light-tail),
+      5px 5px 11px var(--neu-dark-slope), 12px 12px 22px var(--neu-dark-tail);
+    --neu-raised-xs:
+      inset 1px 1px 0 var(--neu-rim-top),
+      -3px -3px 7px var(--neu-light-slope), 3px 3px 7px var(--neu-dark-slope);
+    --neu-recessed-sm:
+      inset 1.5px 1.5px 3px var(--neu-dark-strong), inset -1.5px -1.5px 3px var(--neu-light-strong),
+      inset 3.5px 3.5px 8px var(--neu-dark-mid), inset -3.5px -3.5px 8px var(--neu-light-mid);
+    --neu-recessed-xs:
+      inset 1px 1px 2px var(--neu-dark-mid), inset -1px -1px 2px var(--neu-light-mid);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--line) var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.55 var(--font);
+    caret-color: var(--accent); accent-color: var(--accent); }
+  ::selection { background: var(--accent-line); color: var(--text); }
+  a { color: var(--accent-text); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+  .skip { position: absolute; left: 12px; top: -60px; padding: 10px 16px; border-radius: 999px; background: var(--bg);
+    box-shadow: var(--neu-raised-xs); color: var(--text); z-index: 10; }
+  .skip:focus { top: 12px; }
+
+  .topbar { border-bottom: 1px solid var(--line); }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 650; font-size: 19px; }
+  .brand img { width: 30px; height: 30px; }
+  .topbar nav { display: flex; align-items: center; gap: 6px; }
+  .topbar nav a.link { color: var(--text-2); text-decoration: none; font-weight: 550; font-size: 15px; padding: 6px 10px; }
+  .topbar nav a.link:hover { color: var(--accent-text); }
+
+  /* Policy text: one readable column, left-aligned like the landing page */
+  .doc { padding: 64px 0 0; }
+  .doc article { max-width: 44em; }
+  .doc h1 { font-weight: 660; font-size: 52px; line-height: 1.05; letter-spacing: -0.026em; margin: 0 0 14px; text-wrap: balance; }
+  .doc .updated { margin: 0 0 28px; font-size: 14px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .doc p, .doc li { font-size: 17px; line-height: 1.62; color: var(--text-2); text-wrap: pretty; }
+  .doc p { margin: 0 0 14px; }
+  .doc .updated + p { font-size: 19px; line-height: 1.5; color: var(--text); }
+  .doc h2 { font-weight: 650; font-size: 26px; line-height: 1.2; letter-spacing: -0.012em; margin: 48px 0 12px;
+    scroll-margin-top: 24px; text-wrap: balance; }
+  .doc h3 { font-weight: 650; font-size: 18px; line-height: 1.3; margin: 28px 0 8px; scroll-margin-top: 24px; }
+  .doc ul, .doc ol { margin: 0 0 16px; padding-left: 1.3em; }
+  .doc li { margin: 0 0 8px; padding-left: 4px; }
+  .doc li::marker { color: var(--accent); }
+  .doc strong { color: var(--text); font-weight: 650; }
+  .doc code { font: 500 0.88em/1 var(--mono); padding: 2px 6px; border-radius: 6px; background: var(--bg-2); box-shadow: var(--neu-recessed-xs); }
+  /* The summary at the top of a policy sits on a raised card, like the app's tiles */
+  .doc #the-short-version + ul { margin: 0 0 8px; padding: 20px 24px 12px 44px; border-radius: var(--r);
+    background: var(--bg); box-shadow: var(--neu-raised-sm); }
+
+  footer { border-top: 1px solid var(--line); margin-top: 96px; padding: 24px 0 44px; color: var(--text-3); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 12px 24px; flex-wrap: wrap; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  footer nav a { color: var(--text-2); text-decoration: none; }
+  footer nav a:hover { color: var(--accent-text); text-decoration: underline; }
+  footer nav a[aria-current="page"] { color: var(--text); font-weight: 600; }
+  footer p { margin: 0; }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 0 20px; }
+    .doc { padding-top: 40px; }
+    .doc h1 { font-size: 36px; }
+    .doc h2 { font-size: 22px; margin-top: 40px; }
+    .doc p, .doc li { font-size: 16px; }
+    .doc .updated + p { font-size: 18px; }
+    .doc #the-short-version + ul { padding: 16px 18px 8px 36px; }
+    footer { margin-top: 72px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="icon.svg" alt="" width="30" height="30">Retained</a>
+    <nav aria-label="Main">
+      <a class="link" href="/#pricing">Pricing</a>
+      <a class="link" href="mailto:hello@retained.space">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap doc">
+<article>
+<h1>Refund and Cancellation Policy</h1>
+<p class="updated">Last updated: December 10, 2026</p>
+<p>This policy is part of the <a href="terms.html">Terms of Service</a> for Retained (operated by its founders in West Lafayette, Indiana). All amounts are in US dollars (USD).</p>
+<p>We want you to stay because Retained helps you, not because canceling is hard.</p>
+<h2 id="the-short-version">The short version</h2>
+<ul>
+  <li>Cancel a subscription anytime, online in the Stripe customer portal or by emailing us.</li>
+  <li>After you cancel, you keep your plan until the end of the period you already paid for. You won't be charged again.</li>
+  <li>Not happy with your first payment on a plan? Ask within 7 days for a full refund.</li>
+  <li>Semester Pass: full refund if you ask within 7 days of buying it.</li>
+  <li>We don't refund partial months, except in the cases listed below.</li>
+  <li>Founding Student: your $5 price stays locked as long as your subscription stays active.</li>
+</ul>
+<h2 id="how-to-cancel">How to cancel</h2>
+<p>Founding Student, Student Pro and Summer Vault are monthly subscriptions. They renew automatically until you cancel. You can cancel in either of these ways:</p>
+<ol>
+  <li><strong>Online:</strong> In Retained, open Settings, then Account, then choose <strong>Manage Billing &amp; Invoices</strong>. This opens Stripe's secure customer portal, where you can cancel in a few clicks. You can also update your card and download receipts there.</li>
+  <li><strong>By email:</strong> Write to <a href="mailto:hello@retained.space">hello@retained.space</a> from the email address on your account and say you want to cancel. We will cancel within 2 business days and email you a confirmation.</li>
+</ol>
+<p>If your cancellation email reaches us before your renewal date, you won't be charged for the next month, even if we process it after that date. If a charge goes through anyway, we will refund it.</p>
+<p>Deleting your account also cancels your subscription. Simply not using Retained does not.</p>
+<h2 id="what-happens-after-you-cancel">What happens after you cancel</h2>
+<ul>
+  <li>Your plan stays active until the end of the period you already paid for, with all its features.</li>
+  <li>On that date we stop charging you and your account moves to the Free plan.</li>
+  <li>Your courses, notes and study history stay in your account under Free plan limits. If you would rather have them deleted, delete your account in Settings. See our <a href="privacy.html">Privacy Policy</a>.</li>
+  <li>Changed your mind before the period ends? Renew the subscription in the customer portal and nothing changes.</li>
+</ul>
+<h2 id="refunds-on-monthly-plans">Refunds on monthly plans</h2>
+<p>These rules apply to Founding Student, Student Pro and Summer Vault.</p>
+<ul>
+  <li><strong>First payment:</strong> If Retained isn't right for you, email us within 7 days of your first payment on a plan and we will refund it in full. This applies once per person.</li>
+  <li><strong>Forgot to cancel:</strong> If a renewal charged you and you haven't used Retained since that charge, email us within 7 days of it and we will refund it.</li>
+  <li><strong>Other renewals:</strong> We don't refund partial months or unused time. Cancel before your renewal date to avoid the next charge.</li>
+</ul>
+<h2 id="semester-pass">Semester Pass</h2>
+<p>The Semester Pass is a single $24 payment that covers 16 weeks from the day you buy it. It doesn't renew, so there is nothing to cancel. When the 16 weeks end, your account moves to the Free plan unless you buy another pass or start a subscription.</p>
+<ul>
+  <li><strong>Within 7 days of buying it:</strong> full refund, for any reason. Just email us.</li>
+  <li><strong>After 7 days:</strong> no refund for unused weeks, except in the cases under <a href="#mistakes-outages-and-shutdowns">Mistakes, outages and shutdowns</a>.</li>
+</ul>
+<p>Buying a Semester Pass doesn't cancel a monthly subscription. Cancel the subscription separately, or ask us and we will do it for you.</p>
+<h2 id="founding-student-rate-lock">Founding Student rate lock</h2>
+<p>Founding Student costs $5 a month. That price stays the same for as long as your Founding Student subscription stays active, even if we raise prices for other plans or for new members.</p>
+<p>The lock ends when your Founding Student subscription ends. That happens if:</p>
+<ul>
+  <li>you cancel and your paid period runs out;</li>
+  <li>renewal payments keep failing and the subscription ends; or</li>
+  <li>you switch to a different plan, including Summer Vault.</li>
+</ul>
+<p>If you come back later, you pay the prices on offer at that time. The Founding Student plan may be closed to new and returning members.</p>
+<p>The lock covers the price. Plan features can still change as described in the <a href="terms.html">Terms of Service</a>, and we will tell you before any change that reduces what your plan includes.</p>
+<h2 id="switching-plans">Switching plans</h2>
+<p>You can switch between monthly plans in the customer portal or by emailing us. The portal shows when the new price starts before you confirm. Switching away from Founding Student ends your Founding rate.</p>
+<h2 id="mistakes-outages-and-shutdowns">Mistakes, outages and shutdowns</h2>
+<ul>
+  <li><strong>Duplicate charges or billing errors:</strong> we refund the wrong charge in full. Tell us as soon as you notice.</li>
+  <li><strong>Charged after you canceled in time:</strong> we refund the charge in full.</li>
+  <li><strong>Long outages:</strong> if Retained is down for more than 72 hours in a row during your paid period, ask us and we will refund or credit that time.</li>
+  <li><strong>If we shut down Retained, or close your account when you haven't broken our terms:</strong> we refund the unused part of your current paid period or Semester Pass.</li>
+</ul>
+<h2 id="how-refunds-are-paid">How refunds are paid</h2>
+<p>We refund your original payment method through Stripe and email you when we do. A refund usually reaches your account within 5 to 10 business days, depending on your bank.</p>
+<h2 id="chargebacks-and-disputes">Chargebacks and disputes</h2>
+<p>Please email us before you dispute a charge with your bank. We can usually fix a billing problem within a couple of days. A bank dispute can take weeks or months.</p>
+<ul>
+  <li>Charges from Retained appear on your statement as RETAINED.</li>
+  <li>If you see a charge from us that you don't recognize, email us. If you think your card was used without your permission, tell your bank too.</li>
+  <li>If you file a dispute, we will share the information needed to respond with Stripe and your bank. That can include your account email, your plan, purchase and usage dates, and our messages with you.</li>
+  <li>While a dispute is open, we may pause paid features on your account.</li>
+  <li>If we have already refunded a charge, please withdraw your dispute with your bank.</li>
+</ul>
+<h2 id="contact">Contact</h2>
+<p>Email: <a href="mailto:hello@retained.space">hello@retained.space</a>. We aim to reply within 2 business days.</p>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Policies">
+      <a href="terms.html">Terms of Service</a>
+      <a href="refunds.html" aria-current="page">Refunds and Cancellation</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="academic-integrity.html">Academic Integrity</a>
+    </nav>
+    <p>&copy; 2026 Retained. <a href="mailto:hello@retained.space">hello@retained.space</a></p>
+  </div>
+</footer>
+</body>
+</html>

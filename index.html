@@ -289,6 +289,7 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; }
   }
+  footer nav.legal { display: flex; gap: 14px; flex-wrap: wrap; }
 </style>
 </head>
 <body>
@@ -431,7 +432,7 @@
 <footer>
   <div class="wrap">
     <span>&copy; 2026 Retained. Built by Purdue engineering students.</span>
-    <a href="mailto:hello@retained.space">hello@retained.space</a>
+    <nav class="legal" aria-label="Policies"><a href="terms.html">Terms</a> <a href="refunds.html">Refunds</a> <a href="privacy.html">Privacy</a> <a href="academic-integrity.html">Academic integrity</a> <a href="mailto:hello@retained.space">hello@retained.space</a></nav>
   </div>
 </footer>
 </body>

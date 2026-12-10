@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ece7e1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#23201d" media="(prefers-color-scheme: dark)">
+<title>Privacy Policy | Retained</title>
+<meta name="description" content="What Retained collects, why, who processes it, how long it is kept and how to download or delete your data.">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preload" href="fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Tokens and font copied from index.html (the app's Warm Tactile Stone and Espresso themes). */
+  @font-face {
+    font-family: "Allo";
+    src: url("fonts/AlloVariable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+  :root {
+    color-scheme: light;
+    --bg: #ece7e1;
+    --bg-2: #e4ded6;
+    --line: rgba(122, 109, 97, 0.22);
+    --line-soft: rgba(122, 109, 97, 0.14);
+    --text: #4a4039;
+    --text-2: #564c44;
+    --text-3: #63584f;
+    --accent: #9c560d;
+    --accent-text: #874a08;
+    --accent-soft: rgba(232, 165, 82, 0.18);
+    --accent-line: rgba(214, 138, 50, 0.44);
+    --btn-primary-bg: linear-gradient(145deg, #9c560d, #824508);
+    --btn-primary-bg-hover: linear-gradient(145deg, #884909, #6e3905);
+    --btn-primary-fg: #fffdf9;
+    --ok: #3a6929;
+    --bad: #a83c2a;
+    --info: #2c5e8a;
+    --info-soft: rgba(44, 94, 138, 0.13);
+    --sage: #5e8f4b;
+    --sage-step: #4f7d3e;
+    --on-sage: #ffffff;
+    --banner: linear-gradient(135deg, #3f7f86, #2e5f66);
+    --neu-dark-strong: rgba(154, 141, 126, 0.42);
+    --neu-dark-mid: rgba(154, 141, 126, 0.27);
+    --neu-light-strong: rgba(255, 253, 249, 0.86);
+    --neu-light-mid: rgba(255, 252, 248, 0.62);
+    --neu-rim-top: rgba(255, 254, 252, 0.85);
+    --neu-light-slope: rgba(255, 254, 251, 0.94);
+    --neu-light-tail: rgba(255, 253, 249, 0.60);
+    --neu-dark-slope: rgba(132, 118, 104, 0.34);
+    --neu-dark-tail: rgba(138, 124, 110, 0.20);
+    --neu-glow-amber: inset 2px 2px 5px rgba(255, 224, 178, 0.22), inset -2px -2px 5px rgba(74, 34, 2, 0.36);
+    --neu-glow-sage: inset 3px 3px 7px #567d45, inset -3px -3px 7px #9fd187;
+    --font: "Allo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --r: 20px;
+    --r-sm: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #23201d;
+      --bg-2: #1c1917;
+      --line: rgba(240, 232, 222, 0.10);
+      --line-soft: rgba(240, 232, 222, 0.07);
+      --text: #efe9e1;
+      --text-2: #c4b9ae;
+      --text-3: #a1968b;
+      --accent: #e8a552;
+      --accent-text: #f3bc72;
+      --accent-soft: rgba(232, 165, 82, 0.13);
+      --accent-line: rgba(232, 165, 82, 0.30);
+      --btn-primary-bg: linear-gradient(145deg, #e8a552, #d9913b);
+      --btn-primary-bg-hover: linear-gradient(145deg, #f0b366, #e09c48);
+      --btn-primary-fg: #241911;
+      --ok: #80b86b;
+      --bad: #e0806c;
+      --info: #8bb8de;
+      --info-soft: rgba(139, 184, 222, 0.12);
+      --sage: #6f9e5b;
+      --sage-step: #6f9e5b;
+      --on-sage: #10170c;
+      --neu-dark-strong: rgba(9, 7, 5, 0.62);
+      --neu-dark-mid: rgba(9, 7, 5, 0.38);
+      --neu-light-strong: rgba(68, 61, 54, 0.20);
+      --neu-light-mid: rgba(58, 52, 46, 0.11);
+      --neu-rim-top: rgba(255, 248, 238, 0.07);
+      --neu-light-slope: rgba(68, 61, 54, 0.17);
+      --neu-light-tail: transparent;
+      --neu-dark-slope: rgba(8, 6, 4, 0.62);
+      --neu-dark-tail: rgba(8, 6, 4, 0.34);
+      --neu-glow-amber: inset 2px 2px 5px rgba(255, 236, 205, 0.30), inset -2px -2px 5px rgba(120, 66, 14, 0.40);
+      --neu-glow-sage: inset 3px 3px 7px #5d8a4b, inset -3px -3px 7px #8fbf79;
+    }
+  }
+  :root {
+    --neu-raised-sm:
+      inset 1px 1px 0 var(--neu-rim-top),
+      -5px -5px 11px var(--neu-light-slope), -12px -12px 22px var(--neu-light-tail),
+      5px 5px 11px var(--neu-dark-slope), 12px 12px 22px var(--neu-dark-tail);
+    --neu-raised-xs:
+      inset 1px 1px 0 var(--neu-rim-top),
+      -3px -3px 7px var(--neu-light-slope), 3px 3px 7px var(--neu-dark-slope);
+    --neu-recessed-sm:
+      inset 1.5px 1.5px 3px var(--neu-dark-strong), inset -1.5px -1.5px 3px var(--neu-light-strong),
+      inset 3.5px 3.5px 8px var(--neu-dark-mid), inset -3.5px -3.5px 8px var(--neu-light-mid);
+    --neu-recessed-xs:
+      inset 1px 1px 2px var(--neu-dark-mid), inset -1px -1px 2px var(--neu-light-mid);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--line) var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.55 var(--font);
+    caret-color: var(--accent); accent-color: var(--accent); }
+  ::selection { background: var(--accent-line); color: var(--text); }
+  a { color: var(--accent-text); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+  .skip { position: absolute; left: 12px; top: -60px; padding: 10px 16px; border-radius: 999px; background: var(--bg);
+    box-shadow: var(--neu-raised-xs); color: var(--text); z-index: 10; }
+  .skip:focus { top: 12px; }
+
+  .topbar { border-bottom: 1px solid var(--line); }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 650; font-size: 19px; }
+  .brand img { width: 30px; height: 30px; }
+  .topbar nav { display: flex; align-items: center; gap: 6px; }
+  .topbar nav a.link { color: var(--text-2); text-decoration: none; font-weight: 550; font-size: 15px; padding: 6px 10px; }
+  .topbar nav a.link:hover { color: var(--accent-text); }
+
+  /* Policy text: one readable column, left-aligned like the landing page */
+  .doc { padding: 64px 0 0; }
+  .doc article { max-width: 44em; }
+  .doc h1 { font-weight: 660; font-size: 52px; line-height: 1.05; letter-spacing: -0.026em; margin: 0 0 14px; text-wrap: balance; }
+  .doc .updated { margin: 0 0 28px; font-size: 14px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .doc p, .doc li { font-size: 17px; line-height: 1.62; color: var(--text-2); text-wrap: pretty; }
+  .doc p { margin: 0 0 14px; }
+  .doc .updated + p { font-size: 19px; line-height: 1.5; color: var(--text); }
+  .doc h2 { font-weight: 650; font-size: 26px; line-height: 1.2; letter-spacing: -0.012em; margin: 48px 0 12px;
+    scroll-margin-top: 24px; text-wrap: balance; }
+  .doc h3 { font-weight: 650; font-size: 18px; line-height: 1.3; margin: 28px 0 8px; scroll-margin-top: 24px; }
+  .doc ul, .doc ol { margin: 0 0 16px; padding-left: 1.3em; }
+  .doc li { margin: 0 0 8px; padding-left: 4px; }
+  .doc li::marker { color: var(--accent); }
+  .doc strong { color: var(--text); font-weight: 650; }
+  .doc code { font: 500 0.88em/1 var(--mono); padding: 2px 6px; border-radius: 6px; background: var(--bg-2); box-shadow: var(--neu-recessed-xs); }
+  /* The summary at the top of a policy sits on a raised card, like the app's tiles */
+  .doc #the-short-version + ul { margin: 0 0 8px; padding: 20px 24px 12px 44px; border-radius: var(--r);
+    background: var(--bg); box-shadow: var(--neu-raised-sm); }
+
+  footer { border-top: 1px solid var(--line); margin-top: 96px; padding: 24px 0 44px; color: var(--text-3); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 12px 24px; flex-wrap: wrap; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  footer nav a { color: var(--text-2); text-decoration: none; }
+  footer nav a:hover { color: var(--accent-text); text-decoration: underline; }
+  footer nav a[aria-current="page"] { color: var(--text); font-weight: 600; }
+  footer p { margin: 0; }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 0 20px; }
+    .doc { padding-top: 40px; }
+    .doc h1 { font-size: 36px; }
+    .doc h2 { font-size: 22px; margin-top: 40px; }
+    .doc p, .doc li { font-size: 16px; }
+    .doc .updated + p { font-size: 18px; }
+    .doc #the-short-version + ul { padding: 16px 18px 8px 36px; }
+    footer { margin-top: 72px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="icon.svg" alt="" width="30" height="30">Retained</a>
+    <nav aria-label="Main">
+      <a class="link" href="/#pricing">Pricing</a>
+      <a class="link" href="mailto:hello@retained.space">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap doc">
+<article>
+<h1>Privacy Policy</h1>
+<p class="updated">Last updated: December 10, 2026</p>
+<p>This policy explains what information Retained (operated by its founders in West Lafayette, Indiana) collects, why we collect it, who we share it with and what choices you have. It covers the website at retained.space and the Retained app.</p>
+<h2 id="the-short-version">The short version</h2>
+<ul>
+  <li>We collect what you give us, such as your email and course materials, and what we need to run the app, such as your study history.</li>
+  <li>We use it to run Retained for you. We don't sell it, we don't use it for ads, and we don't train AI models on it.</li>
+  <li>To tutor you, we send parts of your content to AI providers. They process it for us under contract.</li>
+  <li>Stripe handles payments. We never see your full card number.</li>
+  <li>We set one cookie, to keep you signed in. No ad or tracking cookies.</li>
+  <li>You can download or delete your data anytime in Settings.</li>
+  <li>Retained is not for children under 13.</li>
+</ul>
+<h2 id="what-we-collect">What we collect</h2>
+<h3 id="information-you-give-us">Information you give us</h3>
+<ul>
+  <li><strong>Account details:</strong> your email address, an optional display name and your password. We store the password only as a secure hash, never as plain text.</li>
+  <li><strong>Course materials:</strong> syllabi, notes, PDFs, photos of handwritten work, past exams and anything else you upload.</li>
+  <li><strong>Your work in the app:</strong> your answers, chat messages with the tutor, flashcards, exam dates and any grades you enter into the grade calculator.</li>
+  <li><strong>Connected sources, if you set them up:</strong> a calendar feed link, a syllabus web address or an access token for your school's learning management system, such as Canvas. We use these only to sync your course dates and materials.</li>
+  <li><strong>Messages you send us,</strong> for example by email.</li>
+</ul>
+<h3 id="information-we-create-while-you-use-retained">Information we create while you use Retained</h3>
+<ul>
+  <li><strong>Study history and mastery data:</strong> which topics you practiced, how you did, how many hints you used and when each topic is due for review.</li>
+  <li><strong>Usage counts:</strong> how many AI tutor turns you have used, so plan limits work.</li>
+</ul>
+<h3 id="information-collected-automatically">Information collected automatically</h3>
+<ul>
+  <li><strong>Sign-in and security records:</strong> your IP address, browser type and device label for each signed-in session, and a log of account events such as sign-ins and password changes.</li>
+  <li><strong>Server logs:</strong> basic technical records, such as request times and errors, that keep the service running.</li>
+</ul>
+<h3 id="information-from-stripe-if-you-pay">Information from Stripe, if you pay</h3>
+<ul>
+  <li>Your plan, your payment and subscription status, and your Stripe customer and subscription IDs. We never receive your full card number or security code.</li>
+</ul>
+<h2 id="how-we-use-it">How we use it</h2>
+<ul>
+  <li><strong>To run Retained:</strong> build your topic list and calendar, run tutor sessions, check your work, schedule reviews and track mastery.</li>
+  <li><strong>To run your account and billing:</strong> sign-in, plan limits, receipts, cancellations and refunds.</li>
+  <li><strong>To keep Retained secure:</strong> spot abuse, fraud and break-in attempts.</li>
+  <li><strong>To help you:</strong> answer your emails and fix problems you report.</li>
+  <li><strong>To improve Retained:</strong> look at overall usage numbers, such as how many tutor turns run each day, to fix bugs and plan capacity.</li>
+  <li><strong>To send service emails:</strong> about your account, billing or changes to our policies. We only send product news if you opt in, and you can unsubscribe anytime.</li>
+</ul>
+<p>We don't look at your course materials or chats unless you ask us to (for example, to fix a problem), we need to investigate abuse, or the law requires it.</p>
+<p>We don't sell your personal information, share it for targeted advertising or use your content to train AI models.</p>
+<h2 id="ai-providers">AI providers</h2>
+<p>Retained's tutor runs on AI models from outside companies. When you chat with the tutor, ask it to check a photo of your work or import a course, we send the parts of your content needed for that request. That can include your message, related course materials, your recent conversation and the photo. We don't send your password or payment details.</p>
+<p>These AI providers act as our service providers. They process the data only to return a response to us. We use providers whose business terms say they don't train their models on our data and keep it only for a limited time, for example up to 30 days to monitor for abuse.</p>
+<p>Our current AI providers are Google (Gemini models) and OpenAI. We will update this list if that changes.</p>
+<p>During live demos we may use an AI service provided by a university. We run those demos with sample content, not with customer accounts.</p>
+<p>Checking your math with our symbolic math engine happens on our own servers.</p>
+<h2 id="payments">Payments</h2>
+<p>Payments are processed by Stripe. You enter your payment details on Stripe's pages, not ours. Stripe is certified as a PCI Level 1 Service Provider, the highest level of card security certification. Stripe uses your information as described in <a href="https://stripe.com/privacy">Stripe's Privacy Policy</a>.</p>
+<h2 id="who-else-we-share-information-with">Who else we share information with</h2>
+<ul>
+  <li><strong>Service providers</strong> that help us run Retained, only for that purpose: our AI providers, Stripe, our hosting and network providers (GitHub for this website, and our cloud host for the app) and our email provider (Namecheap, which forwards mail sent to hello@retained.space).</li>
+  <li><strong>Font service:</strong> some pages on our website load a font from Google Fonts, so your browser sends your IP address to Google when the page loads. Google gets none of your account data this way.</li>
+  <li><strong>People you choose to share with:</strong> if you share a course with someone in Retained, they can see what's in it.</li>
+  <li><strong>When the law requires it,</strong> or when needed to protect someone's safety, prevent fraud or defend our rights. If the law allows, we will tell you first.</li>
+  <li><strong>If Retained changes hands:</strong> if Retained becomes a company (for example, an Indiana LLC), merges or is sold, your information moves to the new owner, who must follow this policy or tell you about changes first.</li>
+  <li><strong>Anyone else, only with your permission.</strong></li>
+</ul>
+<h2 id="cookies-and-browser-storage">Cookies and browser storage</h2>
+<ul>
+  <li>We set one cookie, <code>ot_session</code>, which keeps you signed in. It is needed for the app to work. It lasts up to 45 days, or until you sign out.</li>
+  <li>The app also saves a few settings in your browser's local storage, such as which panels you left open and unsent drafts of tutor messages. They stay on your device.</li>
+  <li>We don't use advertising cookies, analytics cookies or third-party trackers.</li>
+  <li>When you open Stripe's checkout or customer portal, Stripe sets its own cookies to process payments and prevent fraud. Those are covered by Stripe's policies.</li>
+</ul>
+<h2 id="how-long-we-keep-it">How long we keep it</h2>
+<ul>
+  <li><strong>Your account and course data:</strong> for as long as your account exists.</li>
+  <li><strong>When you delete your account:</strong> we delete your account details, course materials, study history and sign-in records from our live systems right away. Backup copies are deleted within 30 days.</li>
+  <li><strong>Server logs:</strong> usually no more than 30 days.</li>
+  <li><strong>Payment records:</strong> Stripe keeps its own records of your payments as the law requires. We may keep receipts and refund records for as long as tax and accounting laws require, even after you delete your account.</li>
+  <li><strong>Emails with us:</strong> as long as we need them to help you and keep a record of decisions, such as refunds.</li>
+  <li><strong>AI providers:</strong> for the limited time their business terms allow, as described above.</li>
+</ul>
+<h2 id="your-choices-and-rights">Your choices and rights</h2>
+<ul>
+  <li><strong>Download your data:</strong> Settings, then Account, then <strong>Download My Data</strong>.</li>
+  <li><strong>Correct it:</strong> change your display name, email and course materials in the app.</li>
+  <li><strong>Delete content:</strong> remove courses and files anytime.</li>
+  <li><strong>Delete your account:</strong> Settings, then Account, then <strong>Delete account</strong>. This cancels any subscription and deletes your data as described above. You can also email us from your account's email address and we will do it within 30 days after confirming it's you.</li>
+  <li><strong>Other rights:</strong> depending on where you live, you may have more rights under privacy law, such as the right to know what we hold, to correct or delete it, to get a copy and to appeal our decision. Email us to use them. We will respond within 45 days, and we won't treat you differently for using them.</li>
+</ul>
+<h2 id="student-records-and-other-peoples-information">Student records and other people's information</h2>
+<p>Retained is a tool you choose for your own studying. It is not run by or for your school, and we don't receive records from your school. The federal student privacy law, FERPA, governs how schools handle the education records they keep.</p>
+<p>Please only upload your own materials. <strong>Don't upload other people's personal information or grades.</strong> For example, don't upload:</p>
+<ul>
+  <li>graded work that shows other students' names or scores;</li>
+  <li>class rosters or gradebook exports;</li>
+  <li>peer reviews or group-project grades;</li>
+  <li>screenshots that show other people's information.</li>
+</ul>
+<p>If you are a teaching assistant, tutor or instructor, don't upload student records. Retained isn't built to hold them, and uploading them may break FERPA and your school's policies.</p>
+<p>If you find someone else's information in your account, please delete it. If you think someone uploaded your information, email us and we will look into it.</p>
+<p>If a school wants to offer Retained to its students, please contact us first. That would need a separate written agreement.</p>
+<h2 id="children">Children</h2>
+<p>Retained is for college students. It is not for children under 13, and we don't knowingly collect personal information from them. If you are under 13, please don't create an account. If we learn that a child under 13 has given us personal information, we will delete it. Parents who think their child signed up can email us.</p>
+<h2 id="security">Security</h2>
+<p>We protect your information with encryption in transit (HTTPS), hashed passwords, separate storage for each account's course data and limits on sign-in attempts. Payment details stay with Stripe. No system is perfectly secure. If a breach affects your personal information, we will tell you as the law requires.</p>
+<h2 id="where-your-information-is-stored">Where your information is stored</h2>
+<p>Our servers are in the United States. If you use Retained from outside the US, your information is sent to and processed in the US. Our AI providers may process it in the US or in other countries.</p>
+<h2 id="changes-to-this-policy">Changes to this policy</h2>
+<p>If we make significant changes, we will email you or show a notice in the app before they take effect. The date at the top shows when this policy last changed.</p>
+<h2 id="contact">Contact</h2>
+<p>Email: <a href="mailto:hello@retained.space">hello@retained.space</a>. We aim to reply within 2 business days.</p>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Policies">
+      <a href="terms.html">Terms of Service</a>
+      <a href="refunds.html">Refunds and Cancellation</a>
+      <a href="privacy.html" aria-current="page">Privacy Policy</a>
+      <a href="academic-integrity.html">Academic Integrity</a>
+    </nav>
+    <p>&copy; 2026 Retained. <a href="mailto:hello@retained.space">hello@retained.space</a></p>
+  </div>
+</footer>
+</body>
+</html>

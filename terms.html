@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ece7e1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#23201d" media="(prefers-color-scheme: dark)">
+<title>Terms of Service | Retained</title>
+<meta name="description" content="The terms for using Retained, the AI tutor for college STEM courses: plans, payments, your content and acceptable use.">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preload" href="fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Tokens and font copied from index.html (the app's Warm Tactile Stone and Espresso themes). */
+  @font-face {
+    font-family: "Allo";
+    src: url("fonts/AlloVariable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+  :root {
+    color-scheme: light;
+    --bg: #ece7e1;
+    --bg-2: #e4ded6;
+    --line: rgba(122, 109, 97, 0.22);
+    --line-soft: rgba(122, 109, 97, 0.14);
+    --text: #4a4039;
+    --text-2: #564c44;
+    --text-3: #63584f;
+    --accent: #9c560d;
+    --accent-text: #874a08;
+    --accent-soft: rgba(232, 165, 82, 0.18);
+    --accent-line: rgba(214, 138, 50, 0.44);
+    --btn-primary-bg: linear-gradient(145deg, #9c560d, #824508);
+    --btn-primary-bg-hover: linear-gradient(145deg, #884909, #6e3905);
+    --btn-primary-fg: #fffdf9;
+    --ok: #3a6929;
+    --bad: #a83c2a;
+    --info: #2c5e8a;
+    --info-soft: rgba(44, 94, 138, 0.13);
+    --sage: #5e8f4b;
+    --sage-step: #4f7d3e;
+    --on-sage: #ffffff;
+    --banner: linear-gradient(135deg, #3f7f86, #2e5f66);
+    --neu-dark-strong: rgba(154, 141, 126, 0.42);
+    --neu-dark-mid: rgba(154, 141, 126, 0.27);
+    --neu-light-strong: rgba(255, 253, 249, 0.86);
+    --neu-light-mid: rgba(255, 252, 248, 0.62);
+    --neu-rim-top: rgba(255, 254, 252, 0.85);
+    --neu-light-slope: rgba(255, 254, 251, 0.94);
+    --neu-light-tail: rgba(255, 253, 249, 0.60);
+    --neu-dark-slope: rgba(132, 118, 104, 0.34);
+    --neu-dark-tail: rgba(138, 124, 110, 0.20);
+    --neu-glow-amber: inset 2px 2px 5px rgba(255, 224, 178, 0.22), inset -2px -2px 5px rgba(74, 34, 2, 0.36);
+    --neu-glow-sage: inset 3px 3px 7px #567d45, inset -3px -3px 7px #9fd187;
+    --font: "Allo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --r: 20px;
+    --r-sm: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #23201d;
+      --bg-2: #1c1917;
+      --line: rgba(240, 232, 222, 0.10);
+      --line-soft: rgba(240, 232, 222, 0.07);
+      --text: #efe9e1;
+      --text-2: #c4b9ae;
+      --text-3: #a1968b;
+      --accent: #e8a552;
+      --accent-text: #f3bc72;
+      --accent-soft: rgba(232, 165, 82, 0.13);
+      --accent-line: rgba(232, 165, 82, 0.30);
+      --btn-primary-bg: linear-gradient(145deg, #e8a552, #d9913b);
+      --btn-primary-bg-hover: linear-gradient(145deg, #f0b366, #e09c48);
+      --btn-primary-fg: #241911;
+      --ok: #80b86b;
+      --bad: #e0806c;
+      --info: #8bb8de;
+      --info-soft: rgba(139, 184, 222, 0.12);
+      --sage: #6f9e5b;
+      --sage-step: #6f9e5b;
+      --on-sage: #10170c;
+      --neu-dark-strong: rgba(9, 7, 5, 0.62);
+      --neu-dark-mid: rgba(9, 7, 5, 0.38);
+      --neu-light-strong: rgba(68, 61, 54, 0.20);
+      --neu-light-mid: rgba(58, 52, 46, 0.11);
+      --neu-rim-top: rgba(255, 248, 238, 0.07);
+      --neu-light-slope: rgba(68, 61, 54, 0.17);
+      --neu-light-tail: transparent;
+      --neu-dark-slope: rgba(8, 6, 4, 0.62);
+      --neu-dark-tail: rgba(8, 6, 4, 0.34);
+      --neu-glow-amber: inset 2px 2px 5px rgba(255, 236, 205, 0.30), inset -2px -2px 5px rgba(120, 66, 14, 0.40);
+      --neu-glow-sage: inset 3px 3px 7px #5d8a4b, inset -3px -3px 7px #8fbf79;
+    }
+  }
+  :root {
+    --neu-raised-sm:
+      inset 1px 1px 0 var(--neu-rim-top),
+      -5px -5px 11px var(--neu-light-slope), -12px -12px 22px var(--neu-light-tail),
+      5px 5px 11px var(--neu-dark-slope), 12px 12px 22px var(--neu-dark-tail);
+    --neu-raised-xs:
+      inset 1px 1px 0 var(--neu-rim-top),
+      -3px -3px 7px var(--neu-light-slope), 3px 3px 7px var(--neu-dark-slope);
+    --neu-recessed-sm:
+      inset 1.5px 1.5px 3px var(--neu-dark-strong), inset -1.5px -1.5px 3px var(--neu-light-strong),
+      inset 3.5px 3.5px 8px var(--neu-dark-mid), inset -3.5px -3.5px 8px var(--neu-light-mid);
+    --neu-recessed-xs:
+      inset 1px 1px 2px var(--neu-dark-mid), inset -1px -1px 2px var(--neu-light-mid);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--line) var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.55 var(--font);
+    caret-color: var(--accent); accent-color: var(--accent); }
+  ::selection { background: var(--accent-line); color: var(--text); }
+  a { color: var(--accent-text); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+  .skip { position: absolute; left: 12px; top: -60px; padding: 10px 16px; border-radius: 999px; background: var(--bg);
+    box-shadow: var(--neu-raised-xs); color: var(--text); z-index: 10; }
+  .skip:focus { top: 12px; }
+
+  .topbar { border-bottom: 1px solid var(--line); }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 650; font-size: 19px; }
+  .brand img { width: 30px; height: 30px; }
+  .topbar nav { display: flex; align-items: center; gap: 6px; }
+  .topbar nav a.link { color: var(--text-2); text-decoration: none; font-weight: 550; font-size: 15px; padding: 6px 10px; }
+  .topbar nav a.link:hover { color: var(--accent-text); }
+
+  /* Policy text: one readable column, left-aligned like the landing page */
+  .doc { padding: 64px 0 0; }
+  .doc article { max-width: 44em; }
+  .doc h1 { font-weight: 660; font-size: 52px; line-height: 1.05; letter-spacing: -0.026em; margin: 0 0 14px; text-wrap: balance; }
+  .doc .updated { margin: 0 0 28px; font-size: 14px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .doc p, .doc li { font-size: 17px; line-height: 1.62; color: var(--text-2); text-wrap: pretty; }
+  .doc p { margin: 0 0 14px; }
+  .doc .updated + p { font-size: 19px; line-height: 1.5; color: var(--text); }
+  .doc h2 { font-weight: 650; font-size: 26px; line-height: 1.2; letter-spacing: -0.012em; margin: 48px 0 12px;
+    scroll-margin-top: 24px; text-wrap: balance; }
+  .doc h3 { font-weight: 650; font-size: 18px; line-height: 1.3; margin: 28px 0 8px; scroll-margin-top: 24px; }
+  .doc ul, .doc ol { margin: 0 0 16px; padding-left: 1.3em; }
+  .doc li { margin: 0 0 8px; padding-left: 4px; }
+  .doc li::marker { color: var(--accent); }
+  .doc strong { color: var(--text); font-weight: 650; }
+  .doc code { font: 500 0.88em/1 var(--mono); padding: 2px 6px; border-radius: 6px; background: var(--bg-2); box-shadow: var(--neu-recessed-xs); }
+  /* The summary at the top of a policy sits on a raised card, like the app's tiles */
+  .doc #the-short-version + ul { margin: 0 0 8px; padding: 20px 24px 12px 44px; border-radius: var(--r);
+    background: var(--bg); box-shadow: var(--neu-raised-sm); }
+
+  footer { border-top: 1px solid var(--line); margin-top: 96px; padding: 24px 0 44px; color: var(--text-3); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 12px 24px; flex-wrap: wrap; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  footer nav a { color: var(--text-2); text-decoration: none; }
+  footer nav a:hover { color: var(--accent-text); text-decoration: underline; }
+  footer nav a[aria-current="page"] { color: var(--text); font-weight: 600; }
+  footer p { margin: 0; }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 0 20px; }
+    .doc { padding-top: 40px; }
+    .doc h1 { font-size: 36px; }
+    .doc h2 { font-size: 22px; margin-top: 40px; }
+    .doc p, .doc li { font-size: 16px; }
+    .doc .updated + p { font-size: 18px; }
+    .doc #the-short-version + ul { padding: 16px 18px 8px 36px; }
+    footer { margin-top: 72px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="icon.svg" alt="" width="30" height="30">Retained</a>
+    <nav aria-label="Main">
+      <a class="link" href="/#pricing">Pricing</a>
+      <a class="link" href="mailto:hello@retained.space">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap doc">
+<article>
+<h1>Terms of Service</h1>
+<p class="updated">Last updated: December 10, 2026</p>
+<p>These terms are an agreement between you and Retained (operated by its founders in West Lafayette, Indiana). "We" and "us" mean Retained. The terms cover the website at retained.space and the Retained app.</p>
+<p>By creating an account or buying a plan, you agree to these terms, our <a href="privacy.html">Privacy Policy</a>, our <a href="refunds.html">Refund and Cancellation Policy</a> and our <a href="academic-integrity.html">Academic Integrity statement</a>. If you don't agree, please don't use Retained.</p>
+<h2 id="what-retained-is">What Retained is</h2>
+<p>Retained is an AI tutor for college STEM courses. You add your course materials, such as a syllabus, notes, PDFs and photos of your handwritten work. Retained builds a topic list and study plan, asks you to attempt each problem before it shows an answer, checks your work with a math engine, and tracks how well you know each topic.</p>
+<p>Retained is a study aid. It is not your school or your instructor, and it doesn't guarantee any grade.</p>
+<h2 id="who-can-use-retained">Who can use Retained</h2>
+<ul>
+  <li>You must be at least 13 years old. Retained is not for children under 13.</li>
+  <li>If you are under 18, a parent or guardian must agree to these terms for you.</li>
+  <li>Give us a real email address and keep your account details accurate.</li>
+  <li>One account per person. Don't share your sign-in with anyone.</li>
+  <li>Keep your password safe. You are responsible for what happens in your account. If you think someone else got into it, email us right away.</li>
+</ul>
+<h2 id="plans-and-prices">Plans and prices</h2>
+<p>All prices are in US dollars (USD). If sales tax applies, it is shown at checkout before you pay.</p>
+<ul>
+  <li><strong>Free:</strong> $0. Up to 2 courses and 15 AI tutor turns a week.</li>
+  <li><strong>Founding Student:</strong> $5 a month, billed monthly. Up to 20 courses. The price stays at $5 for as long as your subscription stays active.</li>
+  <li><strong>Student Pro:</strong> $6.99 a month, billed monthly. Up to 30 courses.</li>
+  <li><strong>Summer Vault:</strong> $2 a month, billed monthly. Keeps your courses and reviews in place between terms, with 10 AI tutor turns a week.</li>
+  <li><strong>Semester Pass:</strong> $24, paid once. Covers one 16-week term from the day you buy it, with up to 30 courses. It does not renew.</li>
+</ul>
+<p>Founding Student, Student Pro and the Semester Pass have no weekly cap on AI tutor turns. They do have a fair-use monthly allowance, shown in the app, because each AI turn costs us money. If you reach it, AI tutor turns pause until the allowance resets, and the app shows when that is. Flashcards and practice keep working.</p>
+<p>Our pricing page lists the features in each plan. If the pricing page and the checkout page show different prices, the price at checkout is the one you pay.</p>
+<h2 id="subscriptions-renew-automatically">Subscriptions renew automatically</h2>
+<p>Founding Student, Student Pro and Summer Vault are subscriptions. Each one renews every month, and Stripe charges your payment method on the same date each month, until you cancel.</p>
+<p>You can cancel anytime. See our <a href="refunds.html">Refund and Cancellation Policy</a> for how cancellation works and when refunds apply. That policy is part of these terms.</p>
+<p>The Semester Pass is a one-time payment. It does not renew and you are not charged again.</p>
+<h2 id="payments">Payments</h2>
+<p>Payments are handled by Stripe. You enter your card or other payment details on Stripe's pages, not ours, and we never see or store your full card number. Stripe's handling of your information is covered by <a href="https://stripe.com/privacy">Stripe's Privacy Policy</a>.</p>
+<p>Charges appear on your statement as RETAINED.</p>
+<p>If a renewal payment fails, Stripe will try again over the following days. If it keeps failing, your subscription ends and your account moves to the Free plan. Your courses and study history are not deleted.</p>
+<h2 id="price-changes">Price changes</h2>
+<p>We may change prices for new purchases at any time. If we change the price of a subscription you already have, we will email you at least 30 days before the new price applies, and you can cancel before then. Founding Student prices follow the <a href="refunds.html#founding-student-rate-lock">Founding rate lock</a>.</p>
+<h2 id="your-content">Your content</h2>
+<p>"Your content" means everything you upload or type into Retained: syllabi, notes, PDFs, photos, answers, chat messages and anything else.</p>
+<ul>
+  <li><strong>You own your content.</strong> We don't claim ownership of it.</li>
+  <li><strong>You let us use it to run Retained for you.</strong> You give us permission to store, copy, process and display your content only to provide the service to you. For example, we use it to build your study plan, check your work and send prompts to our AI providers. This permission ends when you delete the content or your account, apart from short-lived backup copies described in our <a href="privacy.html">Privacy Policy</a>.</li>
+  <li><strong>We don't sell it or train AI models on it.</strong></li>
+  <li><strong>You need the right to upload it.</strong> Course materials from your instructor are usually owned by your instructor or school. Upload them for your own study only, follow your school's rules, and don't share them through Retained with people who aren't allowed to have them.</li>
+  <li><strong>Don't upload other people's personal information.</strong> That includes classmates' names, grades or graded work. See <a href="privacy.html#student-records-and-other-peoples-information">Student records and other people's information</a>.</li>
+</ul>
+<h2 id="acceptable-use">Acceptable use</h2>
+<p>Don't use Retained to:</p>
+<ul>
+  <li>break the law or your school's rules;</li>
+  <li>cheat. Read our <a href="academic-integrity.html">Academic Integrity statement</a>;</li>
+  <li>upload content that you don't have the right to share, or that is illegal, threatening, hateful or sexually explicit, or that contains malware;</li>
+  <li>get into other people's accounts or data;</li>
+  <li>try to break, overload, scrape or reverse engineer Retained, or get around plan limits;</li>
+  <li>resell or share access to your account.</li>
+</ul>
+<h2 id="ai-can-be-wrong">AI can be wrong</h2>
+<p>Retained uses AI models and a symbolic math engine. Their explanations, hints and grading can be wrong or incomplete. Check important results against your course materials, and ask your instructor when it matters. Don't use Retained for medical, legal, financial or safety decisions.</p>
+<h2 id="changes-to-retained">Changes to Retained</h2>
+<p>We keep improving Retained, so features will change. If we remove a major feature from a paid plan, we will tell you first, and you can cancel and ask for a refund of the unused part of your current paid period.</p>
+<p>We work to keep Retained available, but we can't promise it will always be online or free of errors. Maintenance and outages happen.</p>
+<p>If we shut Retained down, we will email you at least 30 days before, give you time to download your data, and refund the unused part of any paid period or Semester Pass.</p>
+<h2 id="closing-or-suspending-accounts">Closing or suspending accounts</h2>
+<p>You can delete your account anytime in Settings. Deleting your account cancels any subscription.</p>
+<p>We may suspend or close your account if you seriously or repeatedly break these terms, if we need to in order to protect other users or Retained, or if the law requires it. We will tell you why when we can. If we close a paid account when you haven't broken these terms, we will refund the unused part of your current paid period.</p>
+<h2 id="our-software-and-brand">Our software and brand</h2>
+<p>The Retained software, design, name and logo belong to us. While your account is open, you have a personal, non-transferable right to use Retained under these terms. These terms don't give you any other rights to our software or brand.</p>
+<p>If you send us ideas or feedback, we may use them without owing you anything.</p>
+<h2 id="disclaimer">Disclaimer</h2>
+<p><strong>Retained is provided "as is" and "as available".</strong> As far as the law allows, we disclaim all warranties, whether express or implied, including implied warranties of merchantability, fitness for a particular purpose and non-infringement. Some places don't allow these disclaimers, so some of them may not apply to you.</p>
+<h2 id="limit-of-liability">Limit of liability</h2>
+<p>As far as the law allows:</p>
+<ul>
+  <li>we are not liable for indirect, incidental, special, consequential or punitive damages, or for lost data, grades, scholarships or other opportunities; and</li>
+  <li>our total liability for all claims about Retained is limited to the greater of what you paid us in the 12 months before the claim, or $50.</li>
+</ul>
+<p>Some places don't allow these limits, so some of them may not apply to you. Nothing in these terms limits rights you have under consumer protection laws that can't be waived.</p>
+<h2 id="your-responsibility-for-claims">Your responsibility for claims</h2>
+<p>If someone makes a claim against us because you broke these terms or the law, or because your content infringes their rights, you agree to cover our reasonable costs of dealing with it, including reasonable legal fees.</p>
+<h2 id="disputes">Disputes</h2>
+<p>Please email us at <a href="mailto:hello@retained.space">hello@retained.space</a> first. Most problems can be fixed quickly that way. Before either of us files a claim, we both agree to try to settle it informally for 30 days.</p>
+<p>Indiana law governs these terms, without regard to conflict-of-law rules. Any lawsuit must be filed in the state or federal courts located in Tippecanoe County, Indiana, and you and we agree to those courts' jurisdiction. Either of us may instead bring a claim in small claims court if it qualifies.</p>
+<h2 id="changes-to-these-terms">Changes to these terms</h2>
+<p>We may update these terms. If a change is significant, we will email you or show a notice in the app at least 14 days before it takes effect. If you keep using Retained after that date, the new terms apply. If you don't agree with them, you can cancel before they take effect.</p>
+<h2 id="other-terms">Other terms</h2>
+<ul>
+  <li>These terms and the policies linked above are the whole agreement between you and us about Retained.</li>
+  <li>If a court finds part of these terms unenforceable, the rest still applies.</li>
+  <li>If we don't enforce part of these terms right away, we can still enforce it later.</li>
+  <li>You can't transfer your account or these terms to someone else. We may transfer them if Retained is reorganized (for example, into a company), merged or sold. We will tell you if that happens.</li>
+</ul>
+<h2 id="contact">Contact</h2>
+<p>Email: <a href="mailto:hello@retained.space">hello@retained.space</a>. We aim to reply within 2 business days.</p>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Policies">
+      <a href="terms.html" aria-current="page">Terms of Service</a>
+      <a href="refunds.html">Refunds and Cancellation</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="academic-integrity.html">Academic Integrity</a>
+    </nav>
+    <p>&copy; 2026 Retained. <a href="mailto:hello@retained.space">hello@retained.space</a></p>
+  </div>
+</footer>
+</body>
+</html>
