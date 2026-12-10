@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ece7e1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#23201d" media="(prefers-color-scheme: dark)">
 <title>Retained: the AI tutor that makes you try first</title>
-<meta name="description" content="Retained is an AI tutor for college STEM courses. It keeps the answer locked until you attempt the problem, checks your work with a math engine, and tracks what you've mastered.">
+<meta name="description" content="Retained is an AI tutor for college STEM courses. It keeps the answer locked until you attempt the problem, grades your work with a symbolic math engine, and tracks each topic up to retained.">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="preload" href="fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,9 +15,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600&display=swap">
 <style>
-  /* Matches the Retained app: the "Warm Tactile Stone" theme (tactile_theme.css) in light,
-     and its Espresso dark theme when the visitor's system is dark. Same tokens, same type
-     (Allo, SIL OFL 1.1, see fonts/OFL.txt; Roboto Mono), same raised and recessed surfaces. */
+  /* Matches the Retained app: its "Warm Tactile Stone" theme (tactile_theme.css) in light and
+     its Espresso theme in dark. The palette is the product's own, so it stays.
+     avoid-ai-design-ignore: SD9 (brand palette from the app, not a default)
+     Fonts: Allo (SIL OFL 1.1, fonts/OFL.txt) and Roboto Mono, as in the app. */
   @font-face {
     font-family: "Allo";
     src: url("fonts/AlloVariable.woff2") format("woff2");
@@ -28,7 +29,7 @@
   :root {
     color-scheme: light;
     --bg: #ece7e1;
-    --bg-2: #e7e1da;
+    --bg-2: #e4ded6;
     --line: rgba(122, 109, 97, 0.22);
     --line-soft: rgba(122, 109, 97, 0.14);
     --text: #4a4039;
@@ -42,10 +43,13 @@
     --btn-primary-bg-hover: linear-gradient(145deg, #884909, #6e3905);
     --btn-primary-fg: #fffdf9;
     --ok: #3a6929;
-    --ok-soft: rgba(58, 105, 41, 0.14);
     --bad: #a83c2a;
     --info: #2c5e8a;
     --info-soft: rgba(44, 94, 138, 0.13);
+    --sage: #5e8f4b;
+    --sage-step: #4f7d3e;
+    --on-sage: #ffffff;
+    --banner: linear-gradient(135deg, #3f7f86, #2e5f66);
     --neu-dark-strong: rgba(154, 141, 126, 0.42);
     --neu-dark-mid: rgba(154, 141, 126, 0.27);
     --neu-light-strong: rgba(255, 253, 249, 0.86);
@@ -57,12 +61,8 @@
     --neu-dark-tail: rgba(138, 124, 110, 0.20);
     --neu-glow-amber: inset 2px 2px 5px rgba(255, 224, 178, 0.22), inset -2px -2px 5px rgba(74, 34, 2, 0.36);
     --neu-glow-sage: inset 3px 3px 7px #567d45, inset -3px -3px 7px #9fd187;
-    --sage: #5e8f4b;
-    --banner-a: linear-gradient(135deg, #3f7f86, #2e5f66);
-    --banner-b: linear-gradient(135deg, #c86f45, #a2502c);
     --font: "Allo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    --r-lg: 22px;
     --r: 20px;
     --r-sm: 14px;
   }
@@ -70,23 +70,26 @@
     :root {
       color-scheme: dark;
       --bg: #23201d;
-      --bg-2: #1f1c19;
-      --line: rgba(240, 232, 222, 0.072);
-      --line-soft: rgba(240, 232, 222, 0.045);
+      --bg-2: #1c1917;
+      --line: rgba(240, 232, 222, 0.10);
+      --line-soft: rgba(240, 232, 222, 0.07);
       --text: #efe9e1;
-      --text-2: #b5aaa0;
+      --text-2: #c4b9ae;
       --text-3: #a1968b;
       --accent: #e8a552;
       --accent-text: #f3bc72;
-      --accent-soft: rgba(232, 165, 82, 0.16);
+      --accent-soft: rgba(232, 165, 82, 0.13);
       --accent-line: rgba(232, 165, 82, 0.30);
       --btn-primary-bg: linear-gradient(145deg, #e8a552, #d9913b);
       --btn-primary-bg-hover: linear-gradient(145deg, #f0b366, #e09c48);
       --btn-primary-fg: #241911;
       --ok: #80b86b;
-      --ok-soft: rgba(128, 184, 107, 0.14);
+      --bad: #e0806c;
       --info: #8bb8de;
       --info-soft: rgba(139, 184, 222, 0.12);
+      --sage: #6f9e5b;
+      --sage-step: #6f9e5b;
+      --on-sage: #10170c;
       --neu-dark-strong: rgba(9, 7, 5, 0.62);
       --neu-dark-mid: rgba(9, 7, 5, 0.38);
       --neu-light-strong: rgba(68, 61, 54, 0.20);
@@ -97,13 +100,10 @@
       --neu-dark-slope: rgba(8, 6, 4, 0.62);
       --neu-dark-tail: rgba(8, 6, 4, 0.34);
       --neu-glow-amber: inset 2px 2px 5px rgba(255, 236, 205, 0.30), inset -2px -2px 5px rgba(120, 66, 14, 0.40);
+      --neu-glow-sage: inset 3px 3px 7px #5d8a4b, inset -3px -3px 7px #8fbf79;
     }
   }
   :root {
-    --neu-raised:
-      inset 1px 1px 0 var(--neu-rim-top),
-      -7px -7px 14px var(--neu-light-slope), -16px -16px 30px var(--neu-light-tail),
-      7px 7px 14px var(--neu-dark-slope), 16px 16px 30px var(--neu-dark-tail);
     --neu-raised-sm:
       inset 1px 1px 0 var(--neu-rim-top),
       -5px -5px 11px var(--neu-light-slope), -12px -12px 22px var(--neu-light-tail),
@@ -114,233 +114,315 @@
     --neu-recessed-sm:
       inset 1.5px 1.5px 3px var(--neu-dark-strong), inset -1.5px -1.5px 3px var(--neu-light-strong),
       inset 3.5px 3.5px 8px var(--neu-dark-mid), inset -3.5px -3.5px 8px var(--neu-light-mid);
+    --neu-recessed-xs:
+      inset 1px 1px 2px var(--neu-dark-mid), inset -1px -1px 2px var(--neu-light-mid);
   }
 
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.55 var(--font); }
-  a { color: var(--accent-text); }
+  html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--line) var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.55 var(--font);
+    caret-color: var(--accent); accent-color: var(--accent); }
+  ::selection { background: var(--accent-line); color: var(--text); }
+  a { color: var(--accent-text); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .btn:focus-visible { border-radius: 999px; }
   .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
-  .num, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .mono { font-family: var(--mono); }
+  .num { font-variant-numeric: tabular-nums; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .skip { position: absolute; left: 12px; top: -60px; padding: 10px 16px; border-radius: 999px; background: var(--bg);
+    box-shadow: var(--neu-raised-xs); color: var(--text); z-index: 10; }
+  .skip:focus { top: 12px; }
+  svg.i { width: 15px; height: 15px; flex: none; vertical-align: -2px; }
+  .yes { color: var(--ok); }
+  .no { color: var(--bad); }
+  .none { color: var(--text-3); }
 
-  /* Top bar, like the app's breadcrumb bar */
   .topbar { border-bottom: 1px solid var(--line); }
   .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
   .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 650; font-size: 19px; }
   .brand img { width: 30px; height: 30px; }
-  .topbar nav { display: flex; align-items: center; gap: 10px; }
-  .topbar nav a.link { color: var(--text-2); text-decoration: none; font-weight: 550; font-size: 15px; padding: 0 8px; }
+  .topbar nav { display: flex; align-items: center; gap: 6px; }
+  .topbar nav a.link { color: var(--text-2); text-decoration: none; font-weight: 550; font-size: 15px; padding: 6px 10px; }
   .topbar nav a.link:hover { color: var(--accent-text); }
 
-  /* Buttons and pills, as in the app */
-  .btn { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 11px 20px;
-    font: 600 15px/1 var(--font); text-decoration: none; border: 1px solid var(--line-soft);
-    background: var(--bg); color: var(--text); box-shadow: var(--neu-raised-xs); transition: box-shadow .15s, background .15s; }
-  .btn:hover { box-shadow: var(--neu-recessed-sm); }
+  /* Buttons as in the app: raised at rest, pressed in on hover and press */
+  .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 12px 22px;
+    font: 600 15px/1 var(--font); text-decoration: none; border: 1px solid var(--line-soft); cursor: pointer;
+    background: var(--bg); color: var(--text); box-shadow: var(--neu-raised-xs); transition: box-shadow .15s ease-out, background .15s ease-out; }
+  .btn:hover, .btn:active { box-shadow: var(--neu-recessed-sm); }
   .btn.primary { background: var(--btn-primary-bg); color: var(--btn-primary-fg); border-color: transparent;
     box-shadow: var(--neu-raised-xs), var(--neu-glow-amber); }
-  .btn.primary:hover { background: var(--btn-primary-bg-hover); box-shadow: var(--neu-recessed-sm), var(--neu-glow-amber); }
-  .btn.sm { padding: 8px 14px; font-size: 14px; }
-  .pill { display: inline-block; border-radius: 999px; border: 1px solid var(--line-soft); background: var(--bg-2);
-    box-shadow: var(--neu-recessed-sm); padding: 3px 10px; font: 600 12px/1.4 var(--font); color: var(--text-2); }
-  .pill.info { color: var(--info); background: var(--info-soft); }
-  .pill.amber { color: var(--accent-text); background: var(--accent-soft); border-color: var(--accent-line); }
-  .pill.ok { color: var(--ok); background: var(--ok-soft); }
+  .btn.primary:hover, .btn.primary:active { background: var(--btn-primary-bg-hover); box-shadow: var(--neu-recessed-sm), var(--neu-glow-amber); }
+  .btn.sm { padding: 9px 15px; font-size: 14px; }
 
-  .card { background: var(--bg); border-radius: var(--r); box-shadow: var(--neu-raised-sm); padding: 20px 22px; }
+  /* Opening: the claim, the action, then the product doing it */
+  .hero { padding: 76px 0 0; }
+  h1 { font-weight: 660; font-size: 72px; line-height: 1.02; letter-spacing: -0.028em; margin: 0 0 24px; max-width: 13em; text-wrap: balance; }
+  .lede { font-size: 20px; line-height: 1.5; color: var(--text-2); margin: 0 0 28px; max-width: 33em; text-wrap: pretty; }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+  .cta p { margin: 0; font-size: 15px; color: var(--text-3); }
+  .cta p a { font-weight: 600; }
 
-  /* Hero */
-  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 64px 0 56px; }
-  h1 { font-weight: 650; font-size: 52px; line-height: 1.04; letter-spacing: -0.02em; margin: 14px 0 18px; }
-  .lede { font-size: 19px; color: var(--text-2); margin: 0 0 26px; max-width: 32em; }
-  .actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-  .fine { font-size: 14px; color: var(--text-3); margin: 14px 0 0; }
-
-  /* Tutor chat card, like the app's tutor pane */
-  .chat { padding: 0; overflow: hidden; }
-  .chat-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--line-soft); }
+  .figure { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 44px; align-items: center; margin: 56px 0 0; }
+  .chat { background: var(--bg); border-radius: var(--r); box-shadow: var(--neu-raised-sm); overflow: hidden; }
+  .chat-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--line-soft); }
   .chat-head b { font-weight: 650; }
-  .chat-body { padding: 16px 18px 6px; }
-  .msg { max-width: 86%; margin: 0 0 12px; padding: 10px 14px; border-radius: 16px; font-size: 15px; line-height: 1.45; }
+  .tag { border-radius: 999px; padding: 3px 10px; font: 600 12px/1.4 var(--font); color: var(--info); background: var(--info-soft); }
+  .chat-body { padding: 18px 20px 8px; }
+  .msg { position: relative; max-width: 84%; margin: 0 0 12px; padding: 10px 14px; border-radius: 16px; font-size: 15px; line-height: 1.45; }
   .msg.you { margin-left: auto; background: var(--accent-soft); border: 1px solid var(--accent-line); border-bottom-right-radius: 6px; }
   .msg.tutor { background: var(--bg); box-shadow: var(--neu-raised-xs); border-bottom-left-radius: 6px; }
-  .msg .who { display: block; font-size: 12px; font-weight: 650; color: var(--text-3); margin-bottom: 2px; }
-  .check { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 12px; padding: 10px 14px; border-radius: var(--r-sm);
-    background: var(--bg-2); box-shadow: var(--neu-recessed-sm); font-size: 14px; }
-  .check .mono { font-size: 13px; }
-  .tick { color: var(--ok); font-weight: 700; } .cross { color: var(--bad); font-weight: 700; }
+  .who { display: block; font-size: 12px; font-weight: 650; color: var(--text-3); margin-bottom: 2px; }
+  .check { position: relative; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin: 0 0 12px; padding: 10px 14px;
+    border-radius: var(--r-sm); background: var(--bg-2); box-shadow: var(--neu-recessed-sm); font-size: 14px; }
+  .check > b { font-weight: 650; }
+  .check span { display: inline-flex; align-items: center; gap: 5px; }
+  .check .lbl { color: var(--text); }
+  /* Reference marks tie each part of the exchange to its note */
+  .mark { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; flex: none;
+    font: 600 12px/1 var(--mono); color: var(--accent-text); background: var(--bg); box-shadow: var(--neu-raised-xs); }
+  .msg .mark, .check .mark { position: absolute; top: 50%; transform: translateY(-50%); }
+  .msg.you .mark { left: -34px; }
+  .msg.tutor .mark { right: -34px; }
+  .check .mark { right: 12px; }
+  .notes { list-style: none; margin: 0; padding: 0; }
+  .notes li { display: grid; grid-template-columns: 22px 1fr; gap: 14px; margin: 0 0 22px; color: var(--text-2); }
+  .notes li:last-child { margin-bottom: 0; }
+  .notes b { color: var(--text); font-weight: 650; }
 
-  /* Sections */
-  section { padding: 56px 0; }
-  h2 { font-weight: 650; font-size: 34px; letter-spacing: -0.015em; margin: 10px 0 8px; }
-  .sub { color: var(--text-2); font-size: 17px; margin: 0 0 28px; max-width: 40em; }
-  .grid4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-  .card h3 { font-weight: 650; font-size: 18px; margin: 0 0 6px; }
-  .card p { margin: 0; color: var(--text-2); }
+  h2 { font-weight: 650; font-size: 38px; line-height: 1.1; letter-spacing: -0.018em; margin: 0 0 16px; text-wrap: balance; }
+  .body { font-size: 18px; color: var(--text-2); max-width: 34em; }
+  .body p { margin: 0 0 14px; }
 
-  /* Course card with a colored banner, like the dashboard */
-  .course { padding: 0; overflow: hidden; }
-  .banner { height: 76px; position: relative; overflow: hidden; background: var(--banner-a); }
-  .banner::before, .banner::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.12); }
-  .banner::before { width: 130px; height: 130px; right: -30px; top: -50px; }
-  .banner::after { width: 34px; height: 34px; right: 120px; top: 22px; background: none; border: 1.5px solid rgba(255, 255, 255, 0.35); }
+  /* Syllabus: prose beside the app's own course tile */
+  .syllabus { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); gap: 72px; align-items: center; padding: 128px 0 0; }
+  .course { background: var(--bg); border-radius: var(--r); box-shadow: var(--neu-raised-sm); overflow: hidden; max-width: 380px; width: 100%; justify-self: end; }
+  .banner { height: 72px; position: relative; overflow: hidden; background: var(--banner); }
+  .banner::before { content: ""; position: absolute; width: 130px; height: 130px; right: -30px; top: -52px; border-radius: 50%; background: rgba(255, 255, 255, 0.12); }
   .course-body { padding: 14px 18px 18px; }
-  .course-body .code { font-weight: 650; font-size: 17px; }
-  .course-body .title { color: var(--text-2); font-size: 15px; margin-bottom: 12px; }
+  .course-code { font-weight: 650; font-size: 17px; }
+  .course-title { color: var(--text-2); font-size: 15px; margin-bottom: 12px; }
   .row { display: flex; justify-content: space-between; font-size: 14px; margin: 0 0 6px; }
+  .row .mono { font-size: 13px; }
   .track { height: 8px; border-radius: 999px; background: var(--bg-2); box-shadow: var(--neu-recessed-sm); overflow: hidden; }
-  .track i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #8a6a1e, var(--sage)); }
+  .track i { display: block; height: 100%; width: 62%; border-radius: 999px; background: linear-gradient(90deg, #8a6a1e, var(--sage)); }
 
-  /* Mastery ladder */
-  .ladder { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 8px; }
-  .step { border-radius: var(--r-sm); padding: 14px 14px 16px; background: var(--bg-2); box-shadow: var(--neu-recessed-sm); }
-  .step b { display: block; font-weight: 650; margin-bottom: 2px; }
-  .step span { font-size: 14px; color: var(--text-2); }
-  .step.top { background: var(--sage); color: #fff; box-shadow: var(--neu-raised-xs), var(--neu-glow-sage); }
-  .step.top span { color: rgba(255, 255, 255, 0.9); }
+  /* Mastery: a real sequence, so it gets steps. Depth goes from pressed-in to raised as a topic climbs. */
+  .mastery { padding: 128px 0 0; }
+  .stairs { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: end; }
+  .stairs li { border-radius: var(--r-sm); padding: 14px 16px; display: flex; flex-direction: column; justify-content: flex-start; }
+  .stairs b { font-weight: 650; font-size: 16px; }
+  .stairs span { font-size: 14px; color: var(--text-2); }
+  .s1 { height: 92px; background: var(--bg-2); box-shadow: var(--neu-recessed-sm); }
+  .s2 { height: 122px; background: var(--bg-2); box-shadow: var(--neu-recessed-xs); }
+  .s3 { height: 152px; background: var(--bg); border: 1px solid var(--line); }
+  .s4 { height: 182px; background: var(--bg); box-shadow: var(--neu-raised-xs); }
+  .s5 { height: 212px; background: var(--sage-step); color: var(--on-sage); box-shadow: var(--neu-raised-sm), var(--neu-glow-sage); }
+  .stairs .s5 span { color: var(--on-sage); }
 
-  /* Pricing cards, like the app's Plans & Pricing page */
-  .plans { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; align-items: stretch; }
-  .plan { display: flex; flex-direction: column; padding: 20px 18px; }
-  .plan.best { border: 1.5px solid var(--accent-line); }
-  .plan h3 { font-size: 16px; margin: 0 0 4px; }
-  .plan .price { font-weight: 650; font-size: 26px; margin: 8px 0 8px; }
-  .plan .desc { font-size: 14px; color: var(--text-2); margin: 0 0 14px; }
-  .plan ul { list-style: none; padding: 0; margin: 0 0 18px; font-size: 14px; }
-  .plan li { padding-left: 20px; position: relative; margin: 0 0 8px; }
-  .plan li::before { content: "\2713"; position: absolute; left: 0; color: var(--ok); font-weight: 700; }
-  .plan .btn { margin-top: auto; justify-content: center; width: 100%; padding: 10px 8px; font-size: 14px; white-space: nowrap; }
+  /* Pricing: a comparison table for the three monthly plans, then the two billing options */
+  .pricing { padding: 128px 0 0; }
+  .plans { width: 100%; border-collapse: separate; border-spacing: 0; margin: 36px 0 0; font-size: 15px; }
+  .plans th, .plans td { padding: 13px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); }
+  .plans thead th { border-bottom: 1px solid var(--line); vertical-align: bottom; padding-top: 22px; }
+  .plans thead th:first-child { width: 31%; }
+  .plans tbody th { font-weight: 550; color: var(--text-2); }
+  .plans tfoot td { border-bottom: 0; padding-top: 18px; padding-bottom: 22px; }
+  .plans .f { background: var(--accent-soft); }
+  .plans thead .f { border-radius: var(--r-sm) var(--r-sm) 0 0; }
+  .plans tfoot .f { border-radius: 0 0 var(--r-sm) var(--r-sm); }
+  .plan-name { display: block; font-weight: 650; font-size: 16px; color: var(--text); }
+  .plan-price { display: block; font-weight: 750; font-size: 30px; letter-spacing: -0.01em; margin-top: 4px; color: var(--text); }
+  .plan-price small { font-size: 15px; font-weight: 550; color: var(--text-3); letter-spacing: 0; }
+  .plans td small { display: block; color: var(--text-2); font-size: 13px; }
+  .plans tfoot .btn { width: 100%; }
 
-  footer { border-top: 1px solid var(--line); padding: 24px 0 44px; color: var(--text-3); font-size: 14px; }
+  .alt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin: 40px 0 0; }
+  .alt h3 { grid-column: 1 / -1; font-size: 18px; font-weight: 650; margin: 0 0 4px; }
+  .alt-item { display: flex; gap: 20px; align-items: center; justify-content: space-between; padding: 18px 0; border-top: 1px solid var(--line); }
+  .alt-item p { margin: 0; color: var(--text-2); font-size: 15px; }
+  .alt-item p b { color: var(--text); font-weight: 650; font-size: 16px; }
+  .alt-item .btn { flex: none; }
+
+  footer { border-top: 1px solid var(--line); margin-top: 120px; padding: 24px 0 44px; color: var(--text-3); font-size: 14px; }
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
   @media (max-width: 1020px) {
-    .plans { grid-template-columns: repeat(2, 1fr); }
-    .ladder { grid-template-columns: repeat(2, 1fr); }
+    h1 { font-size: 54px; }
+    .figure { grid-template-columns: 1fr; gap: 32px; }
+    .notes { max-width: 36em; }
+    .syllabus { gap: 48px; }
   }
   @media (max-width: 760px) {
-    .wrap { padding: 0 18px; }
-    .hero { grid-template-columns: 1fr; padding-top: 36px; gap: 32px; }
-    h1 { font-size: 38px; }
-    h2 { font-size: 28px; }
-    .grid4, .plans, .ladder { grid-template-columns: 1fr; }
+    .wrap { padding: 0 20px; }
     .topbar nav a.link { display: none; }
+    .hero { padding-top: 44px; }
+    h1 { font-size: 40px; }
+    .lede { font-size: 18px; }
+    h2 { font-size: 30px; }
+    .msg { max-width: 90%; }
+    .msg.you .mark, .msg.tutor .mark { top: -9px; transform: none; }
+    .msg.you .mark { left: -9px; }
+    .msg.tutor .mark { right: -9px; }
+    .check { padding-right: 44px; }
+    .syllabus { grid-template-columns: 1fr; padding-top: 88px; }
+    .course { justify-self: start; }
+    .mastery, .pricing { padding-top: 88px; }
+    .stairs { grid-template-columns: 1fr; gap: 10px; }
+    .stairs li { height: auto; flex-direction: row; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .s1 { margin-right: 25%; } .s2 { margin-right: 18.75%; } .s3 { margin-right: 12.5%; } .s4 { margin-right: 6.25%; }
+    .alt { grid-template-columns: 1fr; }
+    .alt-item { flex-wrap: wrap; }
+    footer { margin-top: 88px; }
+  }
+  @media (max-width: 640px) {
+    .plans, .plans thead, .plans tbody, .plans tfoot { display: block; }
+    .plans tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .plans thead th:first-child, .plans tfoot td:first-child { display: none; }
+    .plans tbody th { grid-column: 1 / -1; padding: 14px 4px 2px; border-bottom: 0; font-size: 14px; }
+    .plans th, .plans td { padding-left: 8px; padding-right: 8px; font-size: 14px; }
+    .plan-price { font-size: 24px; }
+    .plans tfoot .btn { padding: 10px 6px; font-size: 13px; line-height: 1.15; min-height: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
   }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="/"><img src="icon.svg" alt="" width="30" height="30">Retained</a>
-    <nav>
+    <a class="brand" href="./"><img src="icon.svg" alt="" width="30" height="30">Retained</a>
+    <nav aria-label="Main">
       <a class="link" href="#how">How it works</a>
       <a class="link" href="#pricing">Pricing</a>
-      <a class="btn sm" href="mailto:hello@retained.space?subject=Founding%20Student%20access">Get early access</a>
+      <a class="btn sm" data-plan="founding" href="mailto:hello@retained.space?subject=Founding%20Student%20access">Get early access</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <div class="hero">
-    <div>
-      <span class="pill amber">Founding students: $5/mo, rate locked</span>
-      <h1>The AI tutor that makes you try first.</h1>
-      <p class="lede">Retained keeps the answer locked until you attempt the problem, checks your work with a math engine, and tracks which topics in your course you've actually mastered.</p>
-      <div class="actions">
-        <a class="btn primary" href="mailto:hello@retained.space?subject=Founding%20Student%20access">Get early access</a>
-        <a class="btn" href="#pricing">See pricing</a>
-      </div>
-      <p class="fine">Built for college STEM courses, starting with Purdue's first-year physics, math and engineering.</p>
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <h1 id="title">The AI tutor that makes you try first.</h1>
+    <p class="lede">Retained works on your college STEM courses. It keeps the answer locked until you attempt the problem, then grades your work with a math engine.</p>
+    <div class="cta">
+      <a class="btn primary" data-plan="founding" href="mailto:hello@retained.space?subject=Founding%20Student%20access">Get early access</a>
+      <p>Founding students pay $5 a month, locked while subscribed. <a href="#pricing">Compare plans</a></p>
     </div>
 
-    <div class="card chat" aria-label="Example tutoring exchange">
-      <div class="chat-head"><b>Tutor</b><span class="pill info">Block on an incline, part b</span></div>
-      <div class="chat-body">
-        <div class="msg you"><span class="who">You</span>Can you just give me the acceleration for 3b?</div>
-        <div class="msg tutor"><span class="who">Retained</span>Show me your attempt first. What forces act on the block along the incline?</div>
-        <div class="msg you"><span class="who">You</span><span class="mono">a = g(sin&theta; + &mu; cos&theta;)</span></div>
-        <div class="check"><span>Math check</span><span><span class="tick">&#10003;</span> gravity term &nbsp; <span class="cross">&#10007;</span> friction term sign</span></div>
-        <div class="msg tutor"><span class="who">Retained</span>Close. Which way does friction act when the block slides down? Fix that term and resubmit.</div>
-      </div>
-    </div>
-  </div>
-
-  <section id="how">
-    <span class="pill">How it works</span>
-    <h2>Your course, your attempts, your progress</h2>
-    <p class="sub">Retained runs on your syllabus and your work, not a generic chatbot's guess about what you know.</p>
-    <div class="grid4">
-      <div class="card"><h3>It follows your course</h3><p>Import your syllabus and notes. Retained builds the topic list and your exam calendar, then plans each session around what's due next.</p></div>
-      <div class="card"><h3>It won't hand you the answer</h3><p>Answer keys stay locked in code until you attempt the problem, so the AI can't leak them. A symbolic math engine grades your work, so a right answer is marked right.</p></div>
-      <div class="card"><h3>It remembers where you are</h3><p>Progress carries between sessions, so you never re-explain what you already know. Starting mid-semester? Pick the unit you're on and it fills in what came before.</p></div>
-      <div class="card course">
-        <div class="banner"></div>
-        <div class="course-body">
-          <div class="code">PHYS 172</div>
-          <div class="title">Modern Mechanics</div>
-          <div class="row"><span>Next review</span><span class="num">3 topics today</span></div>
-          <div class="row"><span>Progress</span><span class="num">62% (50/80)</span></div>
-          <div class="track"><i style="width:62%"></i></div>
+    <figure class="figure" id="how">
+      <div class="chat" role="group" aria-label="Example tutoring exchange">
+        <div class="chat-head"><b>Tutor</b><span class="tag">Block on an incline, part b</span></div>
+        <div class="chat-body">
+          <div class="msg you"><span class="mark" aria-hidden="true">1</span><span class="who">You</span>Can you just give me the acceleration for 3b?</div>
+          <div class="msg tutor"><span class="who">Retained</span>Show me your attempt first. What forces act on the block along the incline?</div>
+          <div class="msg you"><span class="who">You</span><span class="mono">a = g(sin&theta; + &mu; cos&theta;)</span></div>
+          <div class="check"><b>Math check</b>
+            <span class="yes"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Correct:</span><span class="lbl">gravity term</span></span>
+            <span class="no"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Wrong:</span><span class="lbl">friction term sign</span></span>
+            <span class="mark" aria-hidden="true">2</span>
+          </div>
+          <div class="msg tutor"><span class="mark" aria-hidden="true">3</span><span class="who">Retained</span>Close. Which way does friction act when the block slides down? Fix that term and resubmit.</div>
         </div>
       </div>
+      <figcaption>
+        <ol class="notes">
+          <li><span class="mark" aria-hidden="true">1</span><span><b>The answer stays locked.</b> The key for 3b sits in code until you submit an attempt, so the tutor has nothing to leak.</span></li>
+          <li><span class="mark" aria-hidden="true">2</span><span><b>SymPy grades it.</b> A symbolic math engine checks your expression and marks what's right and what isn't.</span></li>
+          <li><span class="mark" aria-hidden="true">3</span><span><b>You make the fix.</b> The tutor points at the wrong term and hands the next step back to you.</span></li>
+        </ol>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="syllabus" aria-labelledby="syllabus-title">
+    <div>
+      <h2 id="syllabus-title">It runs on your syllabus</h2>
+      <div class="body">
+        <p>Import your syllabus and notes. Retained builds the topic list and your exam calendar, then plans each session around what's due next.</p>
+        <p>Your progress carries over between sessions, so you pick up where you stopped. Starting mid-semester works too: pick the unit you're on.</p>
+      </div>
+    </div>
+    <div class="course" role="img" aria-label="Example course tile from the Retained dashboard: PHYS 172, Modern Mechanics, 3 topics due for review today, 62 percent progress, 50 of 80 topics.">
+      <div class="banner"></div>
+      <div class="course-body">
+        <div class="course-code">PHYS 172</div>
+        <div class="course-title">Modern Mechanics</div>
+        <div class="row"><span>Next review</span><span class="mono">3 topics today</span></div>
+        <div class="row"><span>Progress</span><span class="mono num">62% (50/80)</span></div>
+        <div class="track"><i></i></div>
+      </div>
     </div>
   </section>
 
-  <section>
-    <span class="pill">Mastery</span>
-    <h2>Get every topic to Retained</h2>
-    <p class="sub">Each topic moves up only on your attempts, so the AI can't inflate your progress. Reviews come back at 1, 3 and 7 days, and before each exam you get a study plan and a mock exam built from your weak spots.</p>
-    <div class="ladder" role="list" aria-label="Mastery levels">
-      <div class="step" role="listitem"><b>Not assessed</b><span>No attempts yet</span></div>
-      <div class="step" role="listitem"><b>Learning</b><span>Working through it</span></div>
-      <div class="step" role="listitem"><b>Assisted</b><span>Solves it with hints</span></div>
-      <div class="step" role="listitem"><b>Independent</b><span>Solves it alone</span></div>
-      <div class="step top" role="listitem"><b>Retained</b><span>Still solves it days later</span></div>
+  <section class="mastery" aria-labelledby="mastery-title">
+    <h2 id="mastery-title">Each topic climbs to Retained</h2>
+    <div class="body">
+      <p>A topic moves up as you solve its problems with fewer hints. Reviews come back 1, 3 and 7 days later, and you get a mock exam before each test.</p>
     </div>
+    <ol class="stairs" aria-label="Mastery levels, lowest to highest">
+      <li class="s1"><b>Not assessed</b><span>No attempts yet</span></li>
+      <li class="s2"><b>Learning</b><span>Working through it</span></li>
+      <li class="s3"><b>Assisted</b><span>Solves it with hints</span></li>
+      <li class="s4"><b>Independent</b><span>Solves it alone</span></li>
+      <li class="s5"><b>Retained</b><span>Still solves it days later</span></li>
+    </ol>
   </section>
 
-  <section id="pricing">
-    <span class="pill">Pricing</span>
-    <h2>Priced for students</h2>
-    <p class="sub">Flashcards, math-checked practice and photo checks of handwritten work are unlimited on every plan.</p>
-    <div class="plans">
-      <div class="card plan">
-        <h3>Free Starter</h3>
-        <div class="price num">$0/mo</div>
-        <p class="desc">Try it on two courses.</p>
-        <ul><li>Up to 2 courses</li><li>15 AI tutor turns a week</li><li>Unlimited flashcards and practice</li></ul>
-        <a class="btn" href="mailto:hello@retained.space?subject=Free%20Starter">Start free</a>
+  <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+    <h2 id="pricing-title">Start free, or lock in $5 a month</h2>
+    <div class="body">
+      <p>Every monthly plan includes unlimited flashcards and practice, plus photo checks of handwritten work.</p>
+    </div>
+    <table class="plans">
+      <caption class="sr">Monthly plans compared</caption>
+      <thead>
+        <tr>
+          <th scope="col"><span class="sr">Feature</span></th>
+          <th scope="col"><span class="plan-name">Free Starter</span><span class="plan-price num">$0</span></th>
+          <th scope="col" class="f"><span class="plan-name">Founding Student</span><span class="plan-price num">$5<small>/mo</small></span></th>
+          <th scope="col"><span class="plan-name">Student Pro</span><span class="plan-price num">$6.99<small>/mo</small></span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Courses</th><td class="num">2</td><td class="f num">Up to 20</td><td class="num">Up to 30</td></tr>
+        <tr><th scope="row">AI tutor turns</th><td>15 a week</td><td class="f">No weekly cap<small>Fair-use monthly allowance</small></td><td>No weekly cap<small>Higher monthly allowance</small></td></tr>
+        <tr><th scope="row">Flashcards and practice</th><td>Unlimited</td><td class="f">Unlimited</td><td>Unlimited</td></tr>
+        <tr><th scope="row">Photo check of handwritten work</th>
+          <td class="yes"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Included</span></td>
+          <td class="f yes"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Included</span></td>
+          <td class="yes"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Included</span></td></tr>
+        <tr><th scope="row">Practice exams from your past exams</th>
+          <td class="none"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Not included</span></td>
+          <td class="f yes"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Included</span></td>
+          <td class="yes"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Included</span></td></tr>
+        <tr><th scope="row">Price locked while subscribed</th>
+          <td class="none"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Not included</span></td>
+          <td class="f yes"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Included</span></td>
+          <td class="none"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Not included</span></td></tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td></td>
+          <td><a class="btn" data-plan="free" href="mailto:hello@retained.space?subject=Free%20Starter">Start free</a></td>
+          <td class="f"><a class="btn primary" data-plan="founding" href="mailto:hello@retained.space?subject=Founding%20Student%20access">Get Founding</a></td>
+          <td><a class="btn" data-plan="pro" href="mailto:hello@retained.space?subject=Student%20Pro">Get Student Pro</a></td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <div class="alt">
+      <h3>Other ways to pay</h3>
+      <div class="alt-item">
+        <p><b>Semester Pass, <span class="num">$24</span> per 4-month term.</b> Pay once for the term. Up to 30 courses and no weekly turn cap.</p>
+        <a class="btn" data-plan="semester" href="mailto:hello@retained.space?subject=Semester%20Pass">Get the pass</a>
       </div>
-      <div class="card plan best">
-        <h3>Founding Student</h3>
-        <div><span class="pill amber">Best value</span></div>
-        <div class="price num">$5/mo</div>
-        <p class="desc">For early users. The rate stays locked while you're subscribed.</p>
-        <ul><li>Up to 20 courses</li><li>No weekly turn cap (fair-use monthly allowance)</li><li>Practice exams built from your past exams</li></ul>
-        <a class="btn primary" href="mailto:hello@retained.space?subject=Founding%20Student%20access">Get Founding</a>
-      </div>
-      <div class="card plan">
-        <h3>Student Pro</h3>
-        <div class="price num">$6.99/mo</div>
-        <p class="desc">Full access with a higher AI allowance.</p>
-        <ul><li>Up to 30 courses</li><li>No weekly turn cap (fair-use monthly allowance)</li><li>Practice exams built from your past exams</li></ul>
-        <a class="btn" href="mailto:hello@retained.space?subject=Student%20Pro">Get Student Pro</a>
-      </div>
-      <div class="card plan">
-        <h3>Semester Pass</h3>
-        <div><span class="pill">16 weeks</span></div>
-        <div class="price num">$24/term</div>
-        <p class="desc">Student Pro for a full term, billed once (about $6 a month).</p>
-        <ul><li>Up to 30 courses</li><li>No weekly turn cap</li><li>One payment per term</li></ul>
-        <a class="btn" href="mailto:hello@retained.space?subject=Semester%20Pass">Get the pass</a>
-      </div>
-      <div class="card plan">
-        <h3>Summer Vault</h3>
-        <div><span class="pill">Between terms</span></div>
-        <div class="price num">$2/mo</div>
-        <p class="desc">Keep your courses and reviews going between terms.</p>
-        <ul><li>Courses stay synced</li><li>10 AI tutor turns a week</li><li>Light review checks</li></ul>
-        <a class="btn" href="mailto:hello@retained.space?subject=Summer%20Vault">Start Vault</a>
+      <div class="alt-item">
+        <p><b>Summer Vault, <span class="num">$2</span>/mo between terms.</b> Your courses and reviews stay put over the break, with 10 AI tutor turns a week.</p>
+        <a class="btn" data-plan="vault" href="mailto:hello@retained.space?subject=Summer%20Vault">Start Vault</a>
       </div>
     </div>
   </section>
