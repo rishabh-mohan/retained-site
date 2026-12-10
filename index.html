@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retained: the AI tutor that makes you try first</title>
+<meta name="description" content="Retained is an AI tutor for college STEM courses. It keeps the answer locked until you attempt the problem, checks your work with a math engine, and tracks what you've mastered.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%232f6346'/%3E%3Cpath d='M10 8h7.5a5.5 5.5 0 0 1 1.6 10.76L23 24h-4l-3.4-5H14v5h-4zm4 3.4v4.2h3.3a2.1 2.1 0 0 0 0-4.2z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  /* Same system as the Lean Canvas: an engineering computation pad. Green for the form
+     (rules, labels), graphite for the writing, DIN-style lettering plus a textbook serif. */
+  :root {
+    --paper: #ffffff;
+    --graphite: #232524;
+    --muted: #575c59;
+    --form: #2f6346;
+    --rule: #8db59a;
+    --grid: #e7efe9;
+    --face-form: Bahnschrift, "DIN Alternate", "D-DIN", "Arial Narrow", sans-serif;
+    --face-text: Cambria, Charter, "Iowan Old Style", Georgia, serif;
+    --face-mono: Consolas, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--graphite);
+    font: 18px/1.55 var(--face-text); }
+  a { color: var(--form); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  header.top { border-bottom: 1.5px solid var(--form); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .mark { font: 700 22px/1 var(--face-form); color: var(--graphite); text-decoration: none; letter-spacing: 0.01em; }
+  nav a { font: 500 15px/1 var(--face-form); color: var(--graphite); text-decoration: none; margin-left: 22px; }
+  nav a:hover { color: var(--form); text-decoration: underline; }
+
+  .hero { padding: 64px 0 40px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 44px; align-items: start; }
+  h1 { font: 700 46px/1.08 var(--face-form); margin: 0 0 18px; }
+  .lede { font-size: 20px; margin: 0 0 26px; max-width: 30em; }
+  .cta { display: inline-block; font: 600 17px/1 var(--face-form); background: var(--form); color: #fff;
+    padding: 14px 20px; text-decoration: none; border-radius: 3px; }
+  .cta:hover { background: #24503a; }
+  .cta-note { font-size: 15px; color: var(--muted); margin: 12px 0 0; }
+
+  /* A worked exchange, drawn on graph paper. */
+  .pad { border: 1.5px solid var(--form); background-color: var(--paper);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 22px 22px; padding: 18px 18px 8px; font-size: 16px; }
+  .pad .label { font: 600 12px/1 var(--face-form); color: var(--form); letter-spacing: 0.04em; margin: 0 0 12px; }
+  .turn { margin: 0 0 12px; background: var(--paper); padding: 8px 11px; border-left: 3px solid var(--rule); }
+  .turn b { font: 600 13px/1 var(--face-form); color: var(--form); display: block; margin-bottom: 4px; }
+  .turn.you { border-left-color: var(--graphite); }
+  .turn.check { border-left-color: var(--form); font-family: var(--face-mono); font-size: 14px; }
+
+  section { padding: 44px 0; border-top: 1px solid var(--rule); }
+  h2 { font: 700 28px/1.15 var(--face-form); margin: 0 0 14px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .cols p { margin: 0 0 14px; }
+
+  /* Mastery scale: the product's five levels, ending at the name. */
+  .scale { display: grid; grid-template-columns: repeat(5, 1fr); margin: 22px 0 10px; border: 1.5px solid var(--form); }
+  .scale div { padding: 12px 12px 14px; border-right: 1px solid var(--rule); font-size: 15px; }
+  .scale div:last-child { border-right: 0; background: var(--form); color: #fff; }
+  .scale strong { display: block; font: 600 16px/1.2 var(--face-form); margin-bottom: 4px; }
+  .scale div:last-child strong { color: #fff; }
+
+  table.plans { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 17px; }
+  .plans th { font: 600 14px/1.2 var(--face-form); color: var(--form); text-align: left; padding: 0 12px 8px 0; border-bottom: 1.5px solid var(--form); }
+  .plans td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .plans td:first-child { font: 600 17px/1.3 var(--face-form); white-space: nowrap; }
+  .plans td.price { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 700; }
+  .plans tr.founding td { background: #f3f8f4; }
+  .plans .tag { font: 600 12px/1 var(--face-form); color: var(--form); border: 1px solid var(--form); padding: 2px 5px; margin-left: 6px; vertical-align: 2px; }
+
+  footer { border-top: 1.5px solid var(--form); padding: 22px 0 40px; font-size: 15px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+  @media (max-width: 760px) {
+    body { font-size: 17px; }
+    .hero { grid-template-columns: 1fr; padding-top: 40px; gap: 30px; }
+    h1 { font-size: 36px; }
+    .cols { grid-template-columns: 1fr; gap: 10px; }
+    .scale { grid-template-columns: 1fr; }
+    .scale div { border-right: 0; border-bottom: 1px solid var(--rule); }
+    nav a { margin-left: 14px; }
+    .plans td:first-child { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="/">Retained</a>
+    <nav><a href="#how">How it works</a><a href="#pricing">Pricing</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>The AI tutor that makes you try first.</h1>
+      <p class="lede">Retained keeps the answer locked until you attempt the problem, checks your work with a math engine, and tracks which topics in your course you've actually mastered.</p>
+      <a class="cta" href="mailto:hello@retained.space?subject=Founding%20Student%20access">Get early access</a>
+      <p class="cta-note">Founding students pay $5 a month, and the rate stays locked.</p>
+    </div>
+
+    <div class="pad" aria-label="Example tutoring exchange">
+      <p class="label">PHYS: BLOCK ON AN INCLINE, PART B</p>
+      <div class="turn you"><b>You</b>Can you just give me the acceleration for 3b?</div>
+      <div class="turn"><b>Retained</b>Show me your attempt first. What forces act on the block along the incline?</div>
+      <div class="turn you"><b>You</b>a = g(sin&theta; + &mu; cos&theta;)</div>
+      <div class="turn check"><b>Checked</b>Gravity term: correct. Friction term: wrong sign.</div>
+      <div class="turn"><b>Retained</b>Close. Which way does friction act when the block slides down? Fix that term and resubmit.</div>
+    </div>
+  </div>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <div class="cols">
+      <div>
+        <p><b>It follows your course.</b> Import your syllabus and notes. Retained builds the topic list and your exam calendar, then plans each session around what's due next.</p>
+        <p><b>It won't hand you the answer.</b> Answer keys stay locked in code until you attempt the problem. The AI can't leak them, and a symbolic math engine grades your work, so a right answer is marked right.</p>
+      </div>
+      <div>
+        <p><b>It remembers where you are.</b> Progress carries between sessions, so you never re-explain what you already know.</p>
+        <p><b>It schedules your review.</b> Topics come back at 1, 3 and 7 days, and before each exam you get a study plan and a mock exam built from your weak spots.</p>
+      </div>
+    </div>
+    <div class="scale" role="list" aria-label="Mastery levels">
+      <div role="listitem"><strong>Not assessed</strong>No attempts yet</div>
+      <div role="listitem"><strong>Learning</strong>Working through it</div>
+      <div role="listitem"><strong>Assisted</strong>Solves it with hints</div>
+      <div role="listitem"><strong>Independent</strong>Solves it alone</div>
+      <div role="listitem"><strong>Retained</strong>Still solves it days later</div>
+    </div>
+    <p class="cta-note">Levels move only on your attempts, so the AI can't inflate your progress.</p>
+  </section>
+
+  <section id="pricing">
+    <h2>Pricing</h2>
+    <table class="plans">
+      <thead><tr><th>Plan</th><th>Price</th><th>What you get</th></tr></thead>
+      <tbody>
+        <tr><td>Free</td><td class="price">$0</td><td>2 courses, 15 AI tutor turns a week, unlimited flashcards, math-checked practice and photo checks of handwritten work.</td></tr>
+        <tr class="founding"><td>Founding Student<span class="tag">LIMITED</span></td><td class="price">$5/mo</td><td>Unlimited tutor turns within a fair-use cap, up to 20 courses, practice exams built from your past exams. The rate stays locked while you're subscribed.</td></tr>
+        <tr><td>Student Pro</td><td class="price">$6.99/mo</td><td>Unlimited tutor turns within a higher fair-use cap, up to 30 courses, practice exams built from your past exams.</td></tr>
+        <tr><td>Semester Pass</td><td class="price">$24/term</td><td>Student Pro for a full 16-week term, billed once.</td></tr>
+        <tr><td>Summer Vault</td><td class="price">$2/mo</td><td>Keeps your courses and review schedule between terms.</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Retained. Built by Purdue engineering students.</span>
+    <a href="mailto:hello@retained.space">hello@retained.space</a>
+  </div>
+</footer>
+</body>
+</html>
