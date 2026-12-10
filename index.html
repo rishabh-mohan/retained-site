@@ -291,6 +291,8 @@
   }
   footer nav.legal { display: flex; gap: 4px 16px; flex-wrap: wrap; }
   footer nav.legal a { display: inline-block; padding: 7px 0; }
+  .plan-alt { display: block; margin-top: 4px; font-size: 13px; color: var(--text-2); font-weight: 500; }
+  .plans .stack { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 </style>
 </head>
 <body>
@@ -377,16 +379,16 @@
   <section class="pricing" id="pricing" aria-labelledby="pricing-title">
     <h2 id="pricing-title">Start free, or lock in $5 a month</h2>
     <div class="body">
-      <p>Every monthly plan includes unlimited flashcards and practice, plus photo checks of handwritten work.</p>
+      <p>Every plan includes unlimited flashcards and practice, plus photo checks of handwritten work. Student Pro can be paid monthly or once per semester.</p>
     </div>
     <table class="plans">
-      <caption class="sr">Monthly plans compared</caption>
+      <caption class="sr">Plans compared</caption>
       <thead>
         <tr>
           <th scope="col"><span class="sr">Feature</span></th>
           <th scope="col"><span class="plan-name">Free Starter</span><span class="plan-price num">$0</span></th>
           <th scope="col" class="f"><span class="plan-name">Founding Student</span><span class="plan-price num">$5<small>/mo</small></span></th>
-          <th scope="col"><span class="plan-name">Student Pro</span><span class="plan-price num">$6.99<small>/mo</small></span></th>
+          <th scope="col"><span class="plan-name">Student Pro</span><span class="plan-price num">$6.99<small>/mo</small></span><span class="plan-alt">or <span class="num">$24</span> a semester</span></th>
         </tr>
       </thead>
       <tbody>
@@ -411,17 +413,13 @@
           <td></td>
           <td><a class="btn" data-plan="free" href="mailto:hello@retained.space?subject=Free%20Starter">Start free</a></td>
           <td class="f"><a class="btn primary" data-plan="founding" href="mailto:hello@retained.space?subject=Founding%20Student%20access">Get Founding</a></td>
-          <td><a class="btn" data-plan="pro" href="mailto:hello@retained.space?subject=Student%20Pro">Get Pro</a></td>
+          <td><div class="stack"><a class="btn" data-plan="pro" aria-label="Get Student Pro, billed monthly" href="mailto:hello@retained.space?subject=Student%20Pro%20monthly">Monthly</a><a class="btn" data-plan="semester" aria-label="Get Student Pro for one semester, paid once" href="mailto:hello@retained.space?subject=Student%20Pro%20semester">Semester</a></div></td>
         </tr>
       </tfoot>
     </table>
 
     <div class="alt">
-      <h3>Other ways to pay</h3>
-      <div class="alt-item">
-        <p><b>Semester Pass, <span class="num">$24</span> per 16-week term.</b> Pay once for the term. Up to 30 courses and no weekly turn cap.</p>
-        <a class="btn" data-plan="semester" href="mailto:hello@retained.space?subject=Semester%20Pass">Get the pass</a>
-      </div>
+      <h3>Between terms</h3>
       <div class="alt-item">
         <p><b>Summer Vault, <span class="num">$2</span>/mo between terms.</b> Your courses and reviews stay put over the break, with 10 AI tutor turns a week.</p>
         <a class="btn" data-plan="vault" href="mailto:hello@retained.space?subject=Summer%20Vault">Start Vault</a>
