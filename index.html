@@ -49,7 +49,6 @@
     --sage: #5e8f4b;
     --sage-step: #4f7d3e;
     --on-sage: #ffffff;
-    --banner: linear-gradient(135deg, #3f7f86, #2e5f66);
     --neu-dark-strong: rgba(154, 141, 126, 0.42);
     --neu-dark-mid: rgba(154, 141, 126, 0.27);
     --neu-light-strong: rgba(255, 253, 249, 0.86);
@@ -198,16 +197,30 @@
 
   /* Syllabus: prose beside the app's own course tile */
   .syllabus { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); gap: 72px; align-items: center; padding: 128px 0 0; }
-  .course { background: var(--bg); border-radius: var(--r); box-shadow: var(--neu-raised-sm); overflow: hidden; max-width: 380px; width: 100%; justify-self: end; }
-  .banner { height: 72px; position: relative; overflow: hidden; background: var(--banner); }
-  .banner::before { content: ""; position: absolute; width: 130px; height: 130px; right: -30px; top: -52px; border-radius: 50%; background: rgba(255, 255, 255, 0.12); }
-  .course-body { padding: 14px 18px 18px; }
-  .course-code { font-weight: 650; font-size: 17px; }
-  .course-title { color: var(--text-2); font-size: 15px; margin-bottom: 12px; }
-  .row { display: flex; justify-content: space-between; font-size: 14px; margin: 0 0 6px; }
-  .row .mono { font-size: 13px; }
-  .track { height: 8px; border-radius: 999px; background: var(--bg-2); box-shadow: var(--neu-recessed-sm); overflow: hidden; }
-  .track i { display: block; height: 100%; width: 62%; border-radius: 999px; background: linear-gradient(90deg, #8a6a1e, var(--sage)); }
+  /* The app's course card: graph paper tinted by the course color, a double rule under the title, then stats. */
+  .course {
+    --card-color: #2b7a9e;
+    --pad: color-mix(in srgb, var(--card-color) 22%, var(--bg));
+    --pad-grid: color-mix(in srgb, var(--card-color) 16%, transparent);
+    --pad-rule: color-mix(in srgb, var(--card-color) 48%, transparent);
+    --paper: 0 1px 0 rgba(255, 255, 255, 0.55) inset, 0 1px 2px rgba(74, 64, 57, 0.14), 0 14px 28px -12px rgba(74, 64, 57, 0.30);
+    max-width: 400px; width: 100%; justify-self: end; overflow: hidden; border-radius: 3px;
+    background-color: var(--pad);
+    background-image: linear-gradient(var(--pad-grid) 1px, transparent 1px), linear-gradient(90deg, var(--pad-grid) 1px, transparent 1px);
+    background-size: 20px 20px; background-position: -1px -1px;
+    box-shadow: var(--paper);
+  }
+  @media (prefers-color-scheme: dark) {
+    .course { --paper: 0 1px 0 rgba(255, 248, 238, 0.05) inset, 0 1px 2px rgba(0, 0, 0, 0.45), 0 16px 30px -12px rgba(0, 0, 0, 0.65); }
+  }
+  .course-head { padding: 18px 18px 16px; background: var(--pad); border-bottom: 3px double var(--pad-rule); display: grid; gap: 14px; }
+  .course-top { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--text-2); }
+  .course-title { margin: 0; font-size: 20px; font-weight: 650; line-height: 1.25; color: var(--text); }
+  .course-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 16px 18px 18px; }
+  .course-stats div { display: grid; place-items: center; gap: 2px; padding: 9px 6px; border-left: 1px solid var(--pad-rule); text-align: center; }
+  .course-stats div:first-child { border-left: 0; }
+  .course-stats b { font-size: 20px; font-weight: 650; line-height: 1.15; color: var(--text); }
+  .course-stats span { font-size: 12.5px; color: var(--text-2); }
 
   /* Mastery: a real sequence, so it gets steps. Depth goes from pressed-in to raised as a topic climbs. */
   .mastery { padding: 128px 0 0; }
@@ -351,14 +364,16 @@
         <p>Your progress carries over between sessions, so you pick up where you stopped. Starting mid-semester works too: pick the unit you're on.</p>
       </div>
     </div>
-    <div class="course" role="img" aria-label="Example course tile from the Retained dashboard: PHYS 172, Modern Mechanics, 3 topics due for review today, 62 percent progress, 50 of 80 topics.">
-      <div class="banner"></div>
-      <div class="course-body">
-        <div class="course-code">PHYS 172</div>
-        <div class="course-title">Modern Mechanics</div>
-        <div class="row"><span>Next review</span><span class="mono">3 topics today</span></div>
-        <div class="row"><span>Progress</span><span class="mono num">62% (50/80)</span></div>
-        <div class="track"><i></i></div>
+    <div class="course" role="img" aria-label="Example course card from Retained: PHYS 172, Modern Mechanics, a physics course with 6 units, 80 topics and 3 exams, 62 percent mastered.">
+      <div class="course-head">
+        <div class="course-top"><span>PHYS 172</span><span>Physics</span></div>
+        <p class="course-title">Modern Mechanics</p>
+      </div>
+      <div class="course-stats">
+        <div><b class="num">6</b><span>Units</span></div>
+        <div><b class="num">80</b><span>Topics</span></div>
+        <div><b class="num">3</b><span>Exams</span></div>
+        <div><b class="num">62%</b><span>Mastered</span></div>
       </div>
     </div>
   </section>
