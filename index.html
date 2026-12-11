@@ -257,7 +257,7 @@
   }
   @media (max-width: 760px) {
     .wrap { padding: 0 20px; }
-    .topbar nav a.link { display: none; }
+    .topbar nav a.link:not(.keep) { display: none; }
     .hero { padding-top: 44px; }
     h1 { font-size: 40px; }
     .lede { font-size: 18px; }
@@ -303,7 +303,8 @@
     <nav aria-label="Main">
       <a class="link" href="#how">How it works</a>
       <a class="link" href="#pricing">Pricing</a>
-      <a class="btn sm" data-plan="founding" href="mailto:hello@retained.space?subject=Founding%20Student%20access">Request early access</a>
+      <a class="link keep" href="https://app.retained.space/tutor/login">Log in</a>
+      <a class="btn sm" data-plan="founding" href="https://app.retained.space/tutor/signup?plan=founding">Get started</a>
     </nav>
   </div>
 </header>
@@ -313,8 +314,8 @@
     <h1 id="title">Upload your syllabus. Get a tutor that makes you try first.</h1>
     <p class="lede">Add your syllabus, notes and course files. Retained builds a course for you, with your topics and your exam dates, and tutors you through it. Each answer stays locked until you attempt the problem, and a math engine grades your work.</p>
     <div class="cta">
-      <a class="btn primary" data-plan="founding" href="mailto:hello@retained.space?subject=Founding%20Student%20access">Request early access</a>
-      <p>Retained is a working demo. <a href="#pricing">See planned pricing</a></p>
+      <a class="btn primary" data-plan="founding" href="https://app.retained.space/tutor/signup?plan=founding">Get started</a>
+      <p>Start free, or lock in <span class="num">$5</span> a month. Already have an account? <a href="https://app.retained.space/tutor/login">Log in</a></p>
     </div>
 
     <figure class="figure" id="how">
@@ -377,9 +378,9 @@
   </section>
 
   <section class="pricing" id="pricing" aria-labelledby="pricing-title">
-    <h2 id="pricing-title">Planned pricing</h2>
+    <h2 id="pricing-title">Pricing</h2>
     <div class="body">
-      <p>Email us to request early access. Public checkout is closed. Every plan includes unlimited flashcards and practice, plus photo checks of handwritten work.</p>
+      <p>Create an account, then pay securely with Stripe. Cancel anytime from Settings. Every plan includes unlimited flashcards and practice, plus photo checks of handwritten work.</p>
     </div>
     <table class="plans">
       <caption class="sr">Plans compared</caption>
@@ -411,9 +412,9 @@
       <tfoot>
         <tr>
           <td></td>
-          <td><a class="btn" data-plan="free" href="mailto:hello@retained.space?subject=Free%20Starter">Request free access</a></td>
-          <td class="f"><a class="btn primary" data-plan="founding" href="mailto:hello@retained.space?subject=Founding%20Student%20access">Request Founding</a></td>
-          <td><div class="stack"><a class="btn" data-plan="pro" aria-label="Request monthly Student Pro access" href="mailto:hello@retained.space?subject=Student%20Pro%20monthly">Request monthly</a><a class="btn" data-plan="semester" aria-label="Request semester Student Pro access" href="mailto:hello@retained.space?subject=Student%20Pro%20semester">Request semester</a></div></td>
+          <td><a class="btn" data-plan="free" href="https://app.retained.space/tutor/signup?plan=free">Start for free</a></td>
+          <td class="f"><a class="btn primary" data-plan="founding" href="https://app.retained.space/tutor/signup?plan=founding">Choose Founding</a></td>
+          <td><div class="stack"><a class="btn" data-plan="pro" aria-label="Student Pro, paid monthly" href="https://app.retained.space/tutor/signup?plan=student">Pay monthly</a><a class="btn" data-plan="semester" aria-label="Student Pro, paid once for the semester" href="https://app.retained.space/tutor/signup?plan=semester">Pay for the semester</a></div></td>
         </tr>
       </tfoot>
     </table>
@@ -422,7 +423,7 @@
       <h3>Between terms</h3>
       <div class="alt-item">
         <p><b>Summer Vault, <span class="num">$2</span>/mo between terms.</b> Keep your courses and reviews over the break. Get up to 10 AI tutor turns in 7 days, subject to a 30-day AI allowance.</p>
-        <a class="btn" data-plan="vault" href="mailto:hello@retained.space?subject=Summer%20Vault">Request Vault</a>
+        <a class="btn" data-plan="vault" href="https://app.retained.space/tutor/signup?plan=pause">Choose Summer Vault</a>
       </div>
     </div>
   </section>
